@@ -10,7 +10,7 @@ export const versionPattern =
 
 const sharedBuildFiles = new Set(["sdk.version", "scripts/build.py", ".github/workflows/projects.yml"]);
 const sharedBuildPrefixes = ["common/", "projects/common/"];
-const metadataFilePattern = /^(?:project\.json|.*\.(?:webp|png|jpe?g))$/i;
+const metadataFilePattern = /^(?:project\.json|images\/[^/]+\.(?:webp|png|jpe?g))$/i;
 
 function isSharedBuildInput(file) {
   return sharedBuildFiles.has(file) || sharedBuildPrefixes.some((prefix) => file.startsWith(prefix));

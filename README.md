@@ -35,7 +35,7 @@ EspHub projects and firmware examples for Waveshare ESP32 Touch LCD series.
 - `waveshare/esp32-s3-touch-lcd-7b`
 - `waveshare/esp32-s3-touch-lcd-7c-box`
 
-## Projects (16)
+## Projects (17)
 
 | Slug | Name | Boards |
 | --- | --- | --- |
@@ -55,6 +55,7 @@ EspHub projects and firmware examples for Waveshare ESP32 Touch LCD series.
 | `lcd-2-8-hello-display` | ESP32-S3-Touch-LCD-2.8 Hello Display | `waveshare/esp32-s3-touch-lcd-2-8` |
 | `lcd-3-49-v2-factory-demo` | [ESP32-S3-Touch-LCD-3.49 Factory Demo (v2)](https://esphub.ai/projects/d7a5171b-a1e2-4083-b451-aac9f46ac8c1) | `waveshare/esp32-s3-touch-lcd-3-49` |
 | `c6-touch-lcd-1-47-chip-info` | ESP32-C6-Touch-LCD-1.47 Chip Info | `waveshare/esp32-c6-touch-lcd-1-47` |
+| `lcd-tile-factory-demo` | [Waveshare 1.47 and 1.54 Touch LCD Factory Demo](https://esphub.ai/projects/dbab3836-8d3b-41be-b2f3-caf377253b63) | `waveshare/esp32-c6-touch-lcd-1-47`, `waveshare/esp32-s3-touch-lcd-1-47`, `waveshare/esp32-s3-touch-lcd-1-54` |
 
 ## Return to EspHub Bootloader
 

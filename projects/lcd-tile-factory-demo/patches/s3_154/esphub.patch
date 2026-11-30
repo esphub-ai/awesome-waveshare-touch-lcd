@@ -1,0 +1,93 @@
+diff --git a/examples/ESP32-S3-Touch-LCD-1.54-demo/ESP-IDF-5.5.1/01_factory/main/main.c b/examples/ESP32-S3-Touch-LCD-1.54-demo/ESP-IDF-5.5.1/01_factory/main/main.c
+--- a/examples/ESP32-S3-Touch-LCD-1.54-demo/ESP-IDF-5.5.1/01_factory/main/main.c
++++ b/examples/ESP32-S3-Touch-LCD-1.54-demo/ESP-IDF-5.5.1/01_factory/main/main.c
+@@ -17,3 +17,2 @@
+ #include "lvgl.h"
+-#include "demos/lv_demos.h"
+ #include <esp_lvgl_port.h>
+@@ -24,3 +23,3 @@
+ #include "bsp_i2c.h"
+-#include "bsp_wifi.h"
++void waveshare_start_network(void);
+ #include "bsp_sdcard.h"
+@@ -259,10 +258,3 @@
+ {
+-    // Initialize NVS
+-    esp_err_t ret = nvs_flash_init();
+-    if (ret == ESP_ERR_NVS_NO_FREE_PAGES || ret == ESP_ERR_NVS_NEW_VERSION_FOUND)
+-    {
+-        ESP_ERROR_CHECK(nvs_flash_erase());
+-        ret = nvs_flash_init();
+-    }
+-    ESP_ERROR_CHECK(ret);
++    ESP_ERROR_CHECK(nvs_flash_init());
+
+@@ -282,3 +274,3 @@
+
+-    bsp_wifi_init("WSTEST", "waveshare0755");
++    waveshare_start_network();
+     button_init();
+diff --git a/examples/ESP32-S3-Touch-LCD-1.54-demo/ESP-IDF-5.5.1/01_factory/components/esp_bsp/CMakeLists.txt b/examples/ESP32-S3-Touch-LCD-1.54-demo/ESP-IDF-5.5.1/01_factory/components/esp_bsp/CMakeLists.txt
+--- a/examples/ESP32-S3-Touch-LCD-1.54-demo/ESP-IDF-5.5.1/01_factory/components/esp_bsp/CMakeLists.txt
++++ b/examples/ESP32-S3-Touch-LCD-1.54-demo/ESP-IDF-5.5.1/01_factory/components/esp_bsp/CMakeLists.txt
+@@ -1,2 +1,3 @@
+ file(GLOB_RECURSE SRC_FILES "*.c")
++list(REMOVE_ITEM SRC_FILES "${CMAKE_CURRENT_SOURCE_DIR}/bsp_wifi.c")
+
+diff --git a/examples/ESP32-S3-Touch-LCD-1.54-demo/ESP-IDF-5.5.1/01_factory/components/lvgl_ui/tileview/wifi_tile.c b/examples/ESP32-S3-Touch-LCD-1.54-demo/ESP-IDF-5.5.1/01_factory/components/lvgl_ui/tileview/wifi_tile.c
+--- a/examples/ESP32-S3-Touch-LCD-1.54-demo/ESP-IDF-5.5.1/01_factory/components/lvgl_ui/tileview/wifi_tile.c
++++ b/examples/ESP32-S3-Touch-LCD-1.54-demo/ESP-IDF-5.5.1/01_factory/components/lvgl_ui/tileview/wifi_tile.c
+@@ -76,28 +76,19 @@
+         printf("wifi_scanf!!\r\n");
++        uint16_t result_count = 0;
+         memset(ap_info, 0, sizeof(ap_info));
+-        if (bsp_wifi_scan(ap_info, &list_item_count, LIST_BTN_LEN_MAX))
++        bsp_wifi_scan(ap_info, &result_count, LIST_BTN_LEN_MAX);
++        if (lvgl_port_lock(0))
+         {
+-
+-            if (lvgl_port_lock(0))
++            for (int i = 0; i < list_item_count; i++)
+             {
+-                lv_obj_del(list_btns[0]);
+-                for (int i = 0; i < list_item_count && i < LIST_BTN_LEN_MAX; i++)
+-                {
+-                    list_btns[i] = lv_list_add_btn(list, NULL, (char *)ap_info[i].ssid);
+-                    label = lv_label_create(list_btns[i]);
+-                    lv_label_set_text_fmt(label, "%d db", ap_info[i].rssi);
+-                }
+-                lvgl_port_unlock();
++                lv_obj_del(list_btns[i]);
+             }
+-        }
+-        else
+-        {
+-            if (lvgl_port_lock(0))
++            list_item_count = result_count;
++            for (int i = 0; i < list_item_count; i++)
+             {
+-                if (list_btns[0] != NULL)
+-                {
+-                    lv_obj_del(list_btns[0]);
+-                }
+-                lvgl_port_unlock();
++                list_btns[i] = lv_list_add_btn(list, NULL, (char *)ap_info[i].ssid);
++                label = lv_label_create(list_btns[i]);
++                lv_label_set_text_fmt(label, "%d db", ap_info[i].rssi);
+             }
++            lvgl_port_unlock();
+         }
+diff --git a/examples/ESP32-S3-Touch-LCD-1.54-demo/ESP-IDF-5.5.1/01_factory/components/lvgl_ui/tileview/qmi8658_tile.c b/examples/ESP32-S3-Touch-LCD-1.54-demo/ESP-IDF-5.5.1/01_factory/components/lvgl_ui/tileview/qmi8658_tile.c
+--- a/examples/ESP32-S3-Touch-LCD-1.54-demo/ESP-IDF-5.5.1/01_factory/components/lvgl_ui/tileview/qmi8658_tile.c
++++ b/examples/ESP32-S3-Touch-LCD-1.54-demo/ESP-IDF-5.5.1/01_factory/components/lvgl_ui/tileview/qmi8658_tile.c
+@@ -30,7 +30,7 @@
+         sprintf(str, "%4.1f", qmi8658_data.AngleX);
+-        lv_label_set_text_fmt(label_angle_x, str);
++        lv_label_set_text(label_angle_x, str);
+         sprintf(str, "%4.1f", qmi8658_data.AngleY);
+-        lv_label_set_text_fmt(label_angle_y, str);
++        lv_label_set_text(label_angle_y, str);
+         sprintf(str, "%4.1f", qmi8658_data.AngleZ);
+-        lv_label_set_text_fmt(label_angle_z, str);
++        lv_label_set_text(label_angle_z, str);
+     }

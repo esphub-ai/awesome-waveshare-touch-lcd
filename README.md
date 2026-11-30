@@ -35,10 +35,12 @@ EspHub projects and firmware examples for Waveshare ESP32 Touch LCD series.
 - `waveshare/esp32-s3-touch-lcd-7b`
 - `waveshare/esp32-s3-touch-lcd-7c-box`
 
-## Projects (17)
+## Projects (19)
 
 | Slug | Name | Boards |
 | --- | --- | --- |
+| `brookesia-phone` | [Waveshare Brookesia Phone for Touch LCD 1.83 and 4B](https://esphub.ai/projects/d89dd7b6-dc75-4eb5-aa8e-f86a99e03fac) | `waveshare/esp32-s3-touch-lcd-1-83`, `waveshare/esp32-s3-touch-lcd-4b` |
+| `lcd-4-brookesia-phone` | [Waveshare Brookesia Phone for Touch LCD 4](https://esphub.ai/projects/de1d91bb-29c7-495e-a205-93c621097231) | `waveshare/esp32-s3-touch-lcd-4` |
 | `lcd-1-46-backlight` | ESP32-S3-Touch-LCD-1.46 Series Backlight | `waveshare/esp32-s3-touch-lcd-1-46`, `waveshare/esp32-s3-touch-lcd-1-85c` |
 | `lcd-2-1b-backlight` | ESP32-S3-Touch-LCD-2.1B Series Backlight | `waveshare/esp32-s3-touch-lcd-2-1b`, `waveshare/esp32-s3-touch-lcd-2-8b`, `waveshare/esp32-s3-touch-lcd-3-5`, `waveshare/esp32-s3-touch-lcd-3-5b` |
 | `boot-button` | ESP32-S3-Touch-LCD-4 Boot Button | `waveshare/esp32-s3-touch-lcd-4` |

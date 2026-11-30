@@ -161,7 +161,8 @@ idf_component_register(
 if(NOT CMAKE_BUILD_EARLY_EXPANSION)
     target_compile_definitions(${COMPONENT_LIB} PRIVATE
         LV_CONF_INCLUDE_SIMPLE
-        LV_KCONFIG_IGNORE)
+        LV_KCONFIG_IGNORE
+        CONFIG_SENSORLIB_ESP_IDF_NEW_API=1)
     target_compile_options(${COMPONENT_LIB} PRIVATE
         -Wno-error=format
         -Wno-error=format-truncation

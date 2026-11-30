@@ -35,11 +35,13 @@ EspHub projects and firmware examples for Waveshare ESP32 Touch LCD series.
 - `waveshare/esp32-s3-touch-lcd-7b`
 - `waveshare/esp32-s3-touch-lcd-7c-box`
 
-## Projects (19)
+## Projects (21)
 
 | Slug | Name | Boards |
 | --- | --- | --- |
 | `lcd-1-46-1-85-factory-demo` | [Waveshare 1.46 / 1.85 / 1.85C Factory Test](https://esphub.ai/projects/51661889-7144-43f3-9fa6-35bc52c21c75) | `waveshare/esp32-s3-touch-lcd-1-46`, `waveshare/esp32-s3-touch-lcd-1-85`, `waveshare/esp32-s3-touch-lcd-1-85c` |
+| `lcd-1-69-lvgl-widgets-demo` | [ESP32-S3-Touch-LCD-1.69 LVGL Widgets Demo](https://esphub.ai/projects/484489b5-767c-428c-a27b-78a3bb8f8d2c) | `waveshare/esp32-s3-touch-lcd-1-69` |
+| `lcd-rgb-lvgl-widgets-demo` | [Waveshare RGB Touch LCD LVGL Widgets Demo](https://esphub.ai/projects/3a59ef21-d6f0-487d-9910-645880ab9055) | `waveshare/esp32-s3-touch-lcd-4-3`, `waveshare/esp32-s3-touch-lcd-4-3b`, `waveshare/esp32-s3-touch-lcd-5`, `waveshare/esp32-s3-touch-lcd-5b`, `waveshare/esp32-s3-touch-lcd-7` |
 | `dualeye-1-28-factory-demo` | [ESP32-S3-DualEye-Touch-LCD-1.28 Factory Demo](https://esphub.ai/projects/e02068c8-49b3-473c-b787-e020069b76e5) | `waveshare/esp32-s3-dualeye-touch-lcd-1-28` |
 | `lcd-1-46-backlight` | ESP32-S3-Touch-LCD-1.46 Series Backlight | `waveshare/esp32-s3-touch-lcd-1-46`, `waveshare/esp32-s3-touch-lcd-1-85c` |
 | `lcd-2-1b-backlight` | ESP32-S3-Touch-LCD-2.1B Series Backlight | `waveshare/esp32-s3-touch-lcd-2-1b`, `waveshare/esp32-s3-touch-lcd-2-8b`, `waveshare/esp32-s3-touch-lcd-3-5`, `waveshare/esp32-s3-touch-lcd-3-5b` |

@@ -1,0 +1,53 @@
+--- a/examples/esp-idf/02_ESP_IDF_ST7789_LVGL/main/main.c
++++ b/examples/esp-idf/02_ESP_IDF_ST7789_LVGL/main/main.c
+@@ -6,2 +6,4 @@
+
++#include <assert.h>
++
+ #include "esp_err.h"
+@@ -21,4 +23,3 @@
+ #include "esp_lvgl_port.h"
+-#include "lv_conf.h"
+-#include "lv_demos.h"
++#include "demos/lv_demos.h"
+ #include "esp_lcd_touch_cst816s.h"
+@@ -66,4 +67,2 @@
+
+-static lv_obj_t *avatar;
+-
+ /* LCD IO and panel */
+@@ -73,3 +72,3 @@
+ /* LVGL display and touch */
+-static lv_display_t *lvgl_disp = NULL;
++static lv_disp_t *lvgl_disp = NULL;
+
+@@ -191,3 +190,3 @@
+         .panel_handle = lcd_panel,
+-        .buffer_size = EXAMPLE_LCD_H_RES * EXAMPLE_LCD_DRAW_BUFF_HEIGHT * sizeof(uint16_t),
++        .buffer_size = EXAMPLE_LCD_H_RES * EXAMPLE_LCD_DRAW_BUFF_HEIGHT,
+         .double_buffer = EXAMPLE_LCD_DRAW_BUFF_DOUBLE,
+@@ -210,19 +209,4 @@
+
+-static void _app_button_cb(lv_event_t *e)
+-{
+-    lv_disp_rotation_t rotation = lv_disp_get_rotation(lvgl_disp);
+-    rotation++;
+-    if (rotation > LV_DISPLAY_ROTATION_270)
+-    {
+-        rotation = LV_DISPLAY_ROTATION_0;
+-    }
+-
+-    /* LCD HW rotation */
+-    lv_disp_set_rotation(lvgl_disp, rotation);
+-}
+-
+ static void app_main_display(void)
+ {
+-    lv_obj_t *scr = lv_scr_act();
+-
+     /* Task lock */
+@@ -300,3 +284,3 @@
+     ESP_LOGI(TAG, "Initialize touch controller");
+-    esp_lcd_touch_new_i2c_cst816s(tp_io_handle, &tp_cfg, &tp);
++    ESP_ERROR_CHECK(esp_lcd_touch_new_i2c_cst816s(tp_io_handle, &tp_cfg, &tp));
+ #endif

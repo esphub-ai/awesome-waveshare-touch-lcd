@@ -69,3 +69,13 @@ EspHub projects and firmware examples for Waveshare ESP32 Touch LCD series.
 | `lcd-3-49-v2-factory-demo` | [ESP32-S3-Touch-LCD-3.49 Factory Demo (v2)](https://esphub.ai/projects/d7a5171b-a1e2-4083-b451-aac9f46ac8c1) | `waveshare/esp32-s3-touch-lcd-3-49` |
 | `lcd-4-3c-rtc-clock` | ESP32-S3-Touch-LCD-4.3C RTC Clock | `waveshare/esp32-s3-touch-lcd-4-3c` |
 | `c6-touch-lcd-1-47-chip-info` | ESP32-C6-Touch-LCD-1.47 Chip Info | `waveshare/esp32-c6-touch-lcd-1-47` |
+
+## Return to EspHub Bootloader
+
+Hold the listed button while powering on the board. Keep it pressed until the application samples it at startup.
+
+| Board | Button |
+|---|---|
+| `waveshare/esp32-s3-touch-lcd-1-54` | PLUS |
+
+For an in-app **Return to EspHub Bootloader** action, include `eh_agent.h` and call `eh_enter_bootloader()` after `eh_agent_start()` succeeds. The device restarts on success. If the call returns an error, report it in the application.

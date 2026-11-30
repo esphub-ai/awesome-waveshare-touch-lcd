@@ -192,3 +192,22 @@
  	/*此处可以添加如何输出格式错误，就不进行发送，否则会导致系统重启 */
  	// Send the CAN message
  	can_write_Byte(message);  // Transmit the message using the CAN interface
+--- a/examples/ESP-IDF/16_LVGL_UI/components/sd/sd.h
++++ b/examples/ESP-IDF/16_LVGL_UI/components/sd/sd.h
+@@ -20,7 +20,7 @@
+ #include <sys/unistd.h>      // For file system operations
+ #include <sys/stat.h>        // For file system metadata
+ #include "esp_vfs_fat.h"     // FAT filesystem and VFS integration
+-#include "../sdmmc_common.h"   // SD card commands  
++#include "sdmmc_cmd.h"   // SD card commands  
+ #include "driver/sdmmc_host.h" // SDMMC host driver
+ 
+ #include "io_extension.h"          // IO EXTENSION I2C CAN control header (optional inclusion)
+--- a/examples/ESP-IDF/16_LVGL_UI/components/sd/CMakeLists.txt
++++ b/examples/ESP-IDF/16_LVGL_UI/components/sd/CMakeLists.txt
+@@ -1,4 +1,4 @@
+ idf_component_register(SRCS "sd.c"  
+                         INCLUDE_DIRS "."
+-                        REQUIRES driver fatfs i2c gpio io_extension
++                        REQUIRES esp_driver_sdmmc sdmmc fatfs i2c gpio io_extension
+                     )

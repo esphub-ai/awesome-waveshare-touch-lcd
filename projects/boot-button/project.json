@@ -8,5 +8,11 @@
   "tags": [
     "example"
   ],
-  "upstream": "https://docs.waveshare.net/ESP32-S3-Touch-LCD-4/"
+  "upstream": "https://docs.waveshare.net/ESP32-S3-Touch-LCD-4/",
+  "images": [
+    {
+      "file": "images/cover.png",
+      "is_cover": true
+    }
+  ]
 }

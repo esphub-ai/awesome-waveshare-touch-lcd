@@ -8,5 +8,11 @@
   "tags": [
     "example"
   ],
-  "upstream": "https://github.com/waveshareteam/ESP32-S3-DualEye-Touch-LCD-1.28/blob/c0eebfcbf7abebdaecfbed360a7e7c696df49440/examples/arduino/examples/Touch_01_LCD_Driver/01_LCD_Driver.ino"
+  "upstream": "https://github.com/waveshareteam/ESP32-S3-DualEye-Touch-LCD-1.28/blob/c0eebfcbf7abebdaecfbed360a7e7c696df49440/examples/arduino/examples/Touch_01_LCD_Driver/01_LCD_Driver.ino",
+  "images": [
+    {
+      "file": "images/cover.png",
+      "is_cover": true
+    }
+  ]
 }

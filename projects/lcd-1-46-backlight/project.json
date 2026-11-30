@@ -9,5 +9,11 @@
   "tags": [
     "example"
   ],
-  "upstream": "https://github.com/waveshareteam/ESP32-S3-Touch-LCD-1.46/blob/f0a36bd9f1040334bb7f1d1f2706c7d44b52d63d/example/ESP-IDF-5.3.2/ESP32-S3-Touch-LCD-1.46-Test/main/main.c"
+  "upstream": "https://github.com/waveshareteam/ESP32-S3-Touch-LCD-1.46/blob/f0a36bd9f1040334bb7f1d1f2706c7d44b52d63d/example/ESP-IDF-5.3.2/ESP32-S3-Touch-LCD-1.46-Test/main/main.c",
+  "images": [
+    {
+      "file": "images/cover.png",
+      "is_cover": true
+    }
+  ]
 }

@@ -8,5 +8,11 @@
   "tags": [
     "example"
   ],
-  "upstream": "https://github.com/waveshareteam/ESP32-S3-Touch-LCD-1.83/blob/011c734bdab6c77f27e7b1c7bb1c37408f3f4478/examples/arduino/01_HelloWorld/01_HelloWorld.ino"
+  "upstream": "https://github.com/waveshareteam/ESP32-S3-Touch-LCD-1.83/blob/011c734bdab6c77f27e7b1c7bb1c37408f3f4478/examples/arduino/01_HelloWorld/01_HelloWorld.ino",
+  "images": [
+    {
+      "file": "images/cover.png",
+      "is_cover": true
+    }
+  ]
 }

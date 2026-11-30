@@ -8,5 +8,11 @@
   "tags": [
     "example"
   ],
-  "upstream": "https://github.com/waveshareteam/ESP32-S3-Touch-LCD-7B/blob/c652c902db607f7ffb376257393cfd7657aa6428/examples/Arduino/examples/06_LCD/06_LCD.ino"
+  "upstream": "https://github.com/waveshareteam/ESP32-S3-Touch-LCD-7B/blob/c652c902db607f7ffb376257393cfd7657aa6428/examples/Arduino/examples/06_LCD/06_LCD.ino",
+  "images": [
+    {
+      "file": "images/cover.png",
+      "is_cover": true
+    }
+  ]
 }

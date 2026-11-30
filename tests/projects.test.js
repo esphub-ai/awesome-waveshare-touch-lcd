@@ -67,6 +67,7 @@ test("repository passes full manifest and entrypoint validation", async () => {
     "lcd-1-47-hello-display",
     "lcd-1-69-lvgl-widgets-demo",
     "lcd-1-85-display-color-bars",
+    "lcd-1-85b-factory-demo",
     "lcd-2-1-display-color-bars",
     "lcd-2-1b-backlight",
     "lcd-2-8-hello-display",
@@ -74,6 +75,7 @@ test("repository passes full manifest and entrypoint validation", async () => {
     "lcd-2-camera-preview",
     "lcd-2-hello-display",
     "lcd-3-49-v2-factory-demo",
+    "lcd-3-5-series-factory-demo",
     "lcd-4-3-display-color-bars",
     "lcd-4-3b-display-color-bars",
     "lcd-4-brookesia-phone",
@@ -96,7 +98,7 @@ test("repository passes full manifest and entrypoint validation", async () => {
     }
     assert.equal(p.repo_path, `projects/${p.slug}`);
   }
-  assert.equal(totalTargets, 37);
+  assert.equal(totalTargets, 40);
 });
 
 test("parseDataSubtype accepts named and numeric data subtypes", () => {
@@ -197,7 +199,7 @@ test("planBuilds handles initial push, code edits, metadata-only edits, shared i
   const initial = planBuilds({ allProjects: all, changedFiles: null, sha });
   assert.equal(initial.version, "a".repeat(12));
   assert.equal(initial.buildProjects.length, all.length);
-  assert.equal(initial.buildTargets.length, 37);
+  assert.equal(initial.buildTargets.length, 40);
   assert.equal(initial.publish, true);
 
   const singleEdit = planBuilds({
@@ -240,7 +242,7 @@ test("planBuilds handles initial push, code edits, metadata-only edits, shared i
     eventName: "pull_request",
     sha,
   });
-  assert.equal(sharedEdit.buildTargets.length, 37);
+  assert.equal(sharedEdit.buildTargets.length, 40);
 
   const boardFiltered = planBuilds({
     allProjects: all,
@@ -262,16 +264,24 @@ test("planBuilds handles initial push, code edits, metadata-only edits, shared i
     sha,
   });
   assert.equal(tagged.version, "1.2.3");
-  assert.equal(tagged.buildTargets.length, 37);
+  assert.equal(tagged.buildTargets.length, 40);
   assert.equal(tagged.publish, true);
 });
 
-test("shardTargets isolates factory-demo and groups by board", () => {
+test("shardTargets isolates factory demos and groups other targets by board", () => {
   assert.deepEqual(
-    shardTargets(["b:vendor/board-2", "factory-demo:vendor/board-1", "a:vendor/board-1"]),
+    shardTargets([
+      "b:vendor/board-2",
+      "lcd-3-5-series-factory-demo:vendor/board-3",
+      "factory-demo:vendor/board-1",
+      "lcd-3-5-series-factory-demo:vendor/board-2",
+      "a:vendor/board-1",
+    ]),
     [
       { shard: 1, targets: ["factory-demo:vendor/board-1"] },
-      { shard: 2, targets: ["a:vendor/board-1", "b:vendor/board-2"] },
+      { shard: 2, targets: ["lcd-3-5-series-factory-demo:vendor/board-2"] },
+      { shard: 3, targets: ["lcd-3-5-series-factory-demo:vendor/board-3"] },
+      { shard: 4, targets: ["a:vendor/board-1", "b:vendor/board-2"] },
     ],
   );
   const many = shardTargets([

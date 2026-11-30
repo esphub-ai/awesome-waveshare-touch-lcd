@@ -1,0 +1,28 @@
+{
+  "id": "eb2766af-5409-492b-9462-f46f7a78eefb",
+  "name": "Waveshare 3.5 / 3.5B Factory Demo",
+  "description": "Official Waveshare multi-app factory firmware with its original Brookesia launcher, touch drawing, camera, music, sensor tools, and Xiaozhi AI chat.",
+  "boards": [
+    "waveshare/esp32-s3-touch-lcd-3-5",
+    "waveshare/esp32-s3-touch-lcd-3-5b"
+  ],
+  "tags": [
+    "factory"
+  ],
+  "upstream": "https://github.com/waveshareteam/ESP32-S3-Touch-LCD-3.5/tree/c7dc9f7877ae7533a2a2d71d1ad37fb1d87d01e6/examples/factory",
+  "images": [
+    {
+      "file": "images/cover.png",
+      "is_cover": true
+    },
+    {
+      "file": "images/3-5-launcher-page-3.png"
+    },
+    {
+      "file": "images/3-5b-launcher-page-3.png"
+    },
+    {
+      "file": "images/touch-test.png"
+    }
+  ]
+}

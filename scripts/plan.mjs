@@ -33,7 +33,8 @@ export function shardTargets(targets) {
   const shards = [];
   const remaining = [];
   for (const target of sorted) {
-    if (splitTarget(target).slug === "factory-demo") {
+    const { slug } = splitTarget(target);
+    if (slug === "factory-demo" || slug.endsWith("-factory-demo")) {
       shards.push({ shard: shards.length + 1, targets: [target] });
     } else {
       remaining.push(target);

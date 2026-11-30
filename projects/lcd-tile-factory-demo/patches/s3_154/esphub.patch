@@ -30,10 +30,16 @@ diff --git a/examples/ESP32-S3-Touch-LCD-1.54-demo/ESP-IDF-5.5.1/01_factory/main
 diff --git a/examples/ESP32-S3-Touch-LCD-1.54-demo/ESP-IDF-5.5.1/01_factory/components/esp_bsp/CMakeLists.txt b/examples/ESP32-S3-Touch-LCD-1.54-demo/ESP-IDF-5.5.1/01_factory/components/esp_bsp/CMakeLists.txt
 --- a/examples/ESP32-S3-Touch-LCD-1.54-demo/ESP-IDF-5.5.1/01_factory/components/esp_bsp/CMakeLists.txt
 +++ b/examples/ESP32-S3-Touch-LCD-1.54-demo/ESP-IDF-5.5.1/01_factory/components/esp_bsp/CMakeLists.txt
-@@ -1,2 +1,3 @@
+@@ -1,2 +1,4 @@
  file(GLOB_RECURSE SRC_FILES "*.c")
 +list(REMOVE_ITEM SRC_FILES "${CMAKE_CURRENT_SOURCE_DIR}/bsp_wifi.c")
++list(APPEND SRC_FILES "$ENV{EH_PROJECT_DIR}/upstream_app/scan.c")
 
+@@ -4,2 +6,3 @@
+                     INCLUDE_DIRS "."
+-                    REQUIRES "esp_lcd" "driver" "esp_adc"  "espressif__esp_lcd_touch_cst816s"  "fatfs" "nvs_flash" "lwip" "esp_wifi" "espressif__esp_codec_dev")
++                    REQUIRES "esp_lcd" "driver" "esp_adc"  "espressif__esp_lcd_touch_cst816s"  "fatfs" "nvs_flash" "lwip" "esp_wifi" "espressif__esp_codec_dev"
++    PRIV_REQUIRES eh_agent esp_netif)
 diff --git a/examples/ESP32-S3-Touch-LCD-1.54-demo/ESP-IDF-5.5.1/01_factory/components/lvgl_ui/tileview/wifi_tile.c b/examples/ESP32-S3-Touch-LCD-1.54-demo/ESP-IDF-5.5.1/01_factory/components/lvgl_ui/tileview/wifi_tile.c
 --- a/examples/ESP32-S3-Touch-LCD-1.54-demo/ESP-IDF-5.5.1/01_factory/components/lvgl_ui/tileview/wifi_tile.c
 +++ b/examples/ESP32-S3-Touch-LCD-1.54-demo/ESP-IDF-5.5.1/01_factory/components/lvgl_ui/tileview/wifi_tile.c

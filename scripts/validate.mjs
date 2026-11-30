@@ -52,7 +52,7 @@ const namedDataSubtypes = {
 };
 const appAlignment = 64 * 1024;
 const sectorSize = 4096;
-const default16MbTailSize = 16 * 1024 * 1024 - 0x2a0000;
+const default16MbTailSize = 16 * 1024 * 1024 - 0x220000;
 const allowedImageEntryKeys = new Set(["file", "is_cover"]);
 const maxProjectImages = 10;
 const maxImageBytes = 5 * 1024 * 1024;

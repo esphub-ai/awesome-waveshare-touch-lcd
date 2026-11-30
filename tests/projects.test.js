@@ -132,6 +132,12 @@ test("loadProject validates optional partitions.json tail layouts", async () => 
       ],
     });
 
+    await writeLayout({
+      app_slot_size: 0x800000,
+      partitions: [{ label: "data", subtype: "littlefs", size: 0x5e0000 }],
+    });
+    assert.equal((await load()).partitions.partitions[0].size, 0x5e0000);
+
     const invalid = [
       [{ app_slot_size: 0x800001, partitions: [] }, /invalid app_slot_size/],
       [{ app_slot_size: 0x800000, partitions: [], extra: 1 }, /unexpected key/],

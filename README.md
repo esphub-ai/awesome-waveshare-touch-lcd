@@ -35,10 +35,11 @@ EspHub projects and firmware examples for Waveshare ESP32 Touch LCD series.
 - `waveshare/esp32-s3-touch-lcd-7b`
 - `waveshare/esp32-s3-touch-lcd-7c-box`
 
-## Projects (17)
+## Projects (18)
 
 | Slug | Name | Boards |
 | --- | --- | --- |
+| `dualeye-1-28-factory-demo` | [ESP32-S3-DualEye-Touch-LCD-1.28 Factory Demo](https://esphub.ai/projects/e02068c8-49b3-473c-b787-e020069b76e5) | `waveshare/esp32-s3-dualeye-touch-lcd-1-28` |
 | `lcd-1-46-backlight` | ESP32-S3-Touch-LCD-1.46 Series Backlight | `waveshare/esp32-s3-touch-lcd-1-46`, `waveshare/esp32-s3-touch-lcd-1-85c` |
 | `lcd-2-1b-backlight` | ESP32-S3-Touch-LCD-2.1B Series Backlight | `waveshare/esp32-s3-touch-lcd-2-1b`, `waveshare/esp32-s3-touch-lcd-2-8b`, `waveshare/esp32-s3-touch-lcd-3-5`, `waveshare/esp32-s3-touch-lcd-3-5b` |
 | `boot-button` | ESP32-S3-Touch-LCD-4 Boot Button | `waveshare/esp32-s3-touch-lcd-4` |

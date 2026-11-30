@@ -1,0 +1,5 @@
+dependencies:
+  waveshare/esp32_s3_touch_lcd_4: "3.0.0"
+  espressif/esp_lvgl_port: "2.8.0~1"
+  espressif/esp-brookesia: "0.4.2"
+  lvgl/lvgl: "8.4.0"

@@ -1,0 +1,99 @@
+--- a/examples/factory/main/main.cpp
++++ b/examples/factory/main/main.cpp
+@@ -112,7 +112,7 @@
+     return installed > 0;
+ }
+ 
+-extern "C" void app_main(void)
++extern "C" void waveshare_factory_main(void)
+ {
+     esp_err_t ret = bsp_init();
+     if (ret != ESP_OK) {
+--- a/examples/factory/components/network_service/wifi_manager.c
++++ b/examples/factory/components/network_service/wifi_manager.c
+@@ -1,6 +1,7 @@
+ /* One worker owns connection, read-only scans and the C5-style SoftAP portal.
+  * Prefer a verified saved network at boot; otherwise use the RLCD default. */
+ #include "wifi_manager.h"
++#include "eh_agent.h"
+ #include "bsp/esp-bsp.h"
+ #include "wifi_credentials.h"
+ #include "portal_dns.h"
+@@ -179,6 +180,28 @@
+     return true;
+ }
+ 
++// Waveshare's connection manager has one credential slot. Seed it from the
++// newest compatible EspHub network when no local network has been saved.
++static bool import_esphub_credentials(wifi_credentials_t *out)
++{
++    eh_wifi_config_t networks[EH_WIFI_MAX];
++    int count = eh_wifi_list(networks, EH_WIFI_MAX);
++    bool imported = false;
++    for (int i = 0; i < count && i < EH_WIFI_MAX; ++i) {
++        wifi_credentials_t candidate = {0};
++        strlcpy(candidate.ssid, networks[i].ssid, sizeof(candidate.ssid));
++        strlcpy(candidate.password, networks[i].password, sizeof(candidate.password));
++        if (wifi_credentials_valid(&candidate)) {
++            *out = candidate;
++            imported = true;
++            break;
++        }
++    }
++    memset(networks, 0, sizeof(networks));
++    return imported;
++}
++
++
+ static void network_event(void *arg, esp_event_base_t base, int32_t id, void *data)
+ {
+     (void)arg;
+@@ -468,6 +491,9 @@
+         .password=WIFI_DEFAULT_STA_PASSWORD
+     };
+     view.credentials_saved=load_credentials(&credentials);
++    if (!view.credentials_saved && import_esphub_credentials(&credentials)) {
++        view.credentials_saved = save_credentials(&credentials);
++    }
+     bool need_save=false, scan_active=false;
+     uint32_t credential_session=0;
+     int64_t scan_deadline=0;
+@@ -587,6 +613,11 @@
+                 bool save_failed=false;
+                 if (need_save) {
+                     view.credentials_saved=save_credentials(&credentials);
++                    if (view.credentials_saved) {
++                        // The stock portal submits the SSID and password only.
++                        esp_err_t sync = eh_wifi_add(credentials.ssid, credentials.password, false);
++                        if (sync != ESP_OK) ESP_LOGW(TAG, "Could not sync Wi-Fi to EspHub: %s", esp_err_to_name(sync));
++                    }
+                     save_failed=!view.credentials_saved;
+                     need_save=false;
+                     view.provisioning_success=credential_session==worker_session;
+--- a/examples/factory/components/network_service/CMakeLists.txt
++++ b/examples/factory/components/network_service/CMakeLists.txt
+@@ -1,6 +1,7 @@
+ idf_component_register(
+     SRCS "wifi_manager.c" "wifi_credentials.c" "portal_dns.c"
+     INCLUDE_DIRS "."
++    PRIV_REQUIRES eh_agent
+     REQUIRES esp_wifi esp_event esp_netif nvs_flash esp_http_server esp_timer json lwip esp32_s3_touch_lcd_3_5b
+     EMBED_FILES "root.html"
+ )
+--- a/examples/factory/components/brookesia_core/services/storage_nvs/esp_brookesia_service_storage_nvs.cpp
++++ b/examples/factory/components/brookesia_core/services/storage_nvs/esp_brookesia_service_storage_nvs.cpp
+@@ -59,13 +59,7 @@
+             ESP_UTILS_LOG_TRACE_GUARD_WITH_THIS();
+ 
+             // Initialize NVS flash
+-            esp_err_t ret = nvs_flash_init();
+-            if ((ret == ESP_ERR_NVS_NO_FREE_PAGES) || (ret == ESP_ERR_NVS_NEW_VERSION_FOUND)) {
+-                ESP_UTILS_CHECK_FALSE_RETURN(nvs_flash_erase() == ESP_OK, false, "Erase NVS flash failed");
+-                ESP_UTILS_CHECK_FALSE_RETURN(nvs_flash_init() == ESP_OK, false, "Init NVS flash failed");
+-            } else {
+-                ESP_UTILS_CHECK_ERROR_RETURN(ret, false, "Initialize NVS flash failed");
+-            }
++            ESP_UTILS_CHECK_ERROR_RETURN(nvs_flash_init(), false, "Initialize NVS flash failed");
+ 
+             // Create NVS namespace if not exists
+             {

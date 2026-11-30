@@ -1,0 +1,18 @@
+{
+  "app_slot_size": 8388608,
+  "partitions": [
+    {
+      "label": "model",
+      "type": "data",
+      "subtype": "spiffs",
+      "size": 6041600,
+      "image": true
+    },
+    {
+      "label": "data",
+      "type": "data",
+      "subtype": "littlefs",
+      "size": 118784
+    }
+  ]
+}

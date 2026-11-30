@@ -1,0 +1,28 @@
+diff --git a/examples/esp-idf/03_esp-brookesia/main/main.cpp b/examples/esp-idf/03_esp-brookesia/main/main.cpp
+--- a/examples/esp-idf/03_esp-brookesia/main/main.cpp
++++ b/examples/esp-idf/03_esp-brookesia/main/main.cpp
+@@ -39,8 +39,3 @@
+ {
+-    esp_err_t err = nvs_flash_init();
+-    if (err == ESP_ERR_NVS_NO_FREE_PAGES || err == ESP_ERR_NVS_NEW_VERSION_FOUND) {
+-        ESP_ERROR_CHECK(nvs_flash_erase());
+-        err = nvs_flash_init();
+-    }
+-    ESP_ERROR_CHECK(err);
++    ESP_ERROR_CHECK(nvs_flash_init());
+
+diff --git a/examples/esp-idf/03_esp-brookesia/components/apps/calculator/Calculator.cpp b/examples/esp-idf/03_esp-brookesia/components/apps/calculator/Calculator.cpp
+--- a/examples/esp-idf/03_esp-brookesia/components/apps/calculator/Calculator.cpp
++++ b/examples/esp-idf/03_esp-brookesia/components/apps/calculator/Calculator.cpp
+@@ -9,3 +9,3 @@
+ #define KEYBOARD_H_PERCENT      65
+-#define KEYBOARD_FONT           &lv_font_montserrat_48
++#define KEYBOARD_FONT           &lv_font_montserrat_24
+ #define KEYBOARD_SPECIAL_COLOR  lv_color_make(0, 0x99, 0xff)
+@@ -13,4 +13,4 @@
+ #define LABEL_PAD               5
+-#define LABEL_FONT_SMALL        &lv_font_montserrat_34
+-#define LABEL_FONT_BIG          &lv_font_montserrat_48
++#define LABEL_FONT_SMALL        &lv_font_montserrat_16
++#define LABEL_FONT_BIG          &lv_font_montserrat_24
+ #define LABEL_COLOR             lv_color_make(170, 170, 170)

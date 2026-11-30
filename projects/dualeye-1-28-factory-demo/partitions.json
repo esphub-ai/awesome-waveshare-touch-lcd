@@ -1,0 +1,11 @@
+{
+  "partitions": [
+    {
+      "label": "model",
+      "type": "data",
+      "subtype": "spiffs",
+      "size": 3145728,
+      "image": true
+    }
+  ]
+}

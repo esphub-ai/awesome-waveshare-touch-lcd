@@ -1,0 +1,32 @@
+{
+  "id": "dbab3836-8d3b-41be-b2f3-caf377253b63",
+  "name": "Waveshare 1.47 and 1.54 Touch LCD Factory Demo",
+  "description": "Official Waveshare factory diagnostics for ESP32-C6 and ESP32-S3 Touch LCD 1.47 and ESP32-S3 Touch LCD 1.54. The original LVGL tiles cover RGB, system readings and Wi-Fi scanning, with the upstream board-specific touch, IMU, brightness and audio tests.",
+  "boards": [
+    "waveshare/esp32-c6-touch-lcd-1-47",
+    "waveshare/esp32-s3-touch-lcd-1-47",
+    "waveshare/esp32-s3-touch-lcd-1-54"
+  ],
+  "tags": [
+    "factory"
+  ],
+  "upstream": "https://github.com/waveshareteam/ESP32-S3-Touch-LCD-1.47/tree/eaaeaa3aa79828d1a4259a776760083065459817/examples/factory",
+  "images": [
+    {
+      "file": "images/lcd-1-47-system.png",
+      "is_cover": true
+    },
+    {
+      "file": "images/lcd-1-47-c6-system.png"
+    },
+    {
+      "file": "images/lcd-1-47-c6-imu.png"
+    },
+    {
+      "file": "images/lcd-1-54-system.png"
+    },
+    {
+      "file": "images/lcd-1-54-wifi.png"
+    }
+  ]
+}

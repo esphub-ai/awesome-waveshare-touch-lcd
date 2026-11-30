@@ -1,0 +1,24 @@
+{
+  "id": "ee79bd77-5a30-4206-ac04-6744737b9a1c",
+  "name": "Waveshare Touch LCD RGB Diagnostics",
+  "description": "Official Waveshare ESP-IDF Test with onboard diagnostics, backlight control, and buzzer test.",
+  "boards": [
+    "waveshare/esp32-s3-touch-lcd-2-1",
+    "waveshare/esp32-s3-touch-lcd-2-1b",
+    "waveshare/esp32-s3-touch-lcd-2-8b",
+    "waveshare/esp32-s3-touch-lcd-2-8c"
+  ],
+  "tags": [
+    "factory"
+  ],
+  "upstream": "https://files.waveshare.com/wiki/ESP32-S3-Touch-LCD-2.1/ESP32-S3-Touch-LCD-2.1-Demo.zip",
+  "images": [
+    {
+      "file": "images/cover.png",
+      "is_cover": true
+    },
+    {
+      "file": "images/2-8b.png"
+    }
+  ]
+}

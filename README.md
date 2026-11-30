@@ -35,10 +35,12 @@ EspHub projects and firmware examples for Waveshare ESP32 Touch LCD series.
 - `waveshare/esp32-s3-touch-lcd-7b`
 - `waveshare/esp32-s3-touch-lcd-7c-box`
 
-## Projects (26)
+## Projects (28)
 
 | Slug | Name | Boards |
 | --- | --- | --- |
+| `lcd-2-8-music-test` | [Waveshare Touch LCD 2.8 Diagnostics and Music](https://esphub.ai/projects/4fd1054c-a16f-4bfe-961e-8715350cc9e0) | `waveshare/esp32-s3-touch-lcd-2-8` |
+| `lcd-rgb-diagnostics` | [Waveshare Touch LCD RGB Diagnostics](https://esphub.ai/projects/ee79bd77-5a30-4206-ac04-6744737b9a1c) | `waveshare/esp32-s3-touch-lcd-2-1`, `waveshare/esp32-s3-touch-lcd-2-1b`, `waveshare/esp32-s3-touch-lcd-2-8b`, `waveshare/esp32-s3-touch-lcd-2-8c` |
 | `brookesia-phone` | [Waveshare Brookesia Phone for Touch LCD 1.83 and 4B](https://esphub.ai/projects/d89dd7b6-dc75-4eb5-aa8e-f86a99e03fac) | `waveshare/esp32-s3-touch-lcd-1-83`, `waveshare/esp32-s3-touch-lcd-4b` |
 | `lcd-4-brookesia-phone` | [Waveshare Brookesia Phone for Touch LCD 4](https://esphub.ai/projects/de1d91bb-29c7-495e-a205-93c621097231) | `waveshare/esp32-s3-touch-lcd-4` |
 | `lcd-1-85b-factory-demo` | [Waveshare 1.85B Factory Demo](https://esphub.ai/projects/b68f8d1a-d32a-4942-9a1d-6baa2825e45e) | `waveshare/esp32-s3-touch-lcd-1-85b` |

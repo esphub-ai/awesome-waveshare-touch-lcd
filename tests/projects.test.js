@@ -71,6 +71,7 @@ test("repository passes full manifest and entrypoint validation", async () => {
     "lcd-2-1-display-color-bars",
     "lcd-2-1b-backlight",
     "lcd-2-8-hello-display",
+    "lcd-2-8-music-test",
     "lcd-2-8c-display-color-bars",
     "lcd-2-camera-preview",
     "lcd-2-hello-display",
@@ -81,6 +82,7 @@ test("repository passes full manifest and entrypoint validation", async () => {
     "lcd-4-brookesia-phone",
     "lcd-5-display-color-bars",
     "lcd-5b-display-color-bars",
+    "lcd-rgb-diagnostics",
     "lcd-rgb-lvgl-widgets-demo",
     "lcd-tile-factory-demo",
   ];
@@ -98,7 +100,7 @@ test("repository passes full manifest and entrypoint validation", async () => {
     }
     assert.equal(p.repo_path, `projects/${p.slug}`);
   }
-  assert.equal(totalTargets, 40);
+  assert.equal(totalTargets, 45);
 });
 
 test("parseDataSubtype accepts named and numeric data subtypes", () => {
@@ -199,7 +201,7 @@ test("planBuilds handles initial push, code edits, metadata-only edits, shared i
   const initial = planBuilds({ allProjects: all, changedFiles: null, sha });
   assert.equal(initial.version, "a".repeat(12));
   assert.equal(initial.buildProjects.length, all.length);
-  assert.equal(initial.buildTargets.length, 40);
+  assert.equal(initial.buildTargets.length, 45);
   assert.equal(initial.publish, true);
 
   const singleEdit = planBuilds({
@@ -242,7 +244,7 @@ test("planBuilds handles initial push, code edits, metadata-only edits, shared i
     eventName: "pull_request",
     sha,
   });
-  assert.equal(sharedEdit.buildTargets.length, 40);
+  assert.equal(sharedEdit.buildTargets.length, 45);
 
   const boardFiltered = planBuilds({
     allProjects: all,
@@ -264,7 +266,7 @@ test("planBuilds handles initial push, code edits, metadata-only edits, shared i
     sha,
   });
   assert.equal(tagged.version, "1.2.3");
-  assert.equal(tagged.buildTargets.length, 40);
+  assert.equal(tagged.buildTargets.length, 45);
   assert.equal(tagged.publish, true);
 });
 

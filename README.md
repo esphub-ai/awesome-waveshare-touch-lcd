@@ -35,10 +35,12 @@ EspHub projects and firmware examples for Waveshare ESP32 Touch LCD series.
 - `waveshare/esp32-s3-touch-lcd-7b`
 - `waveshare/esp32-s3-touch-lcd-7c-box`
 
-## Projects (22)
+## Projects (24)
 
 | Slug | Name | Boards |
 | --- | --- | --- |
+| `lcd-1-85b-factory-demo` | [Waveshare 1.85B Factory Demo](https://esphub.ai/projects/b68f8d1a-d32a-4942-9a1d-6baa2825e45e) | `waveshare/esp32-s3-touch-lcd-1-85b` |
+| `lcd-3-5-series-factory-demo` | [Waveshare 3.5 / 3.5B Factory Demo](https://esphub.ai/projects/eb2766af-5409-492b-9462-f46f7a78eefb) | `waveshare/esp32-s3-touch-lcd-3-5`, `waveshare/esp32-s3-touch-lcd-3-5b` |
 | `lcd-1-46-1-85-factory-demo` | [Waveshare 1.46 / 1.85 / 1.85C Factory Test](https://esphub.ai/projects/51661889-7144-43f3-9fa6-35bc52c21c75) | `waveshare/esp32-s3-touch-lcd-1-46`, `waveshare/esp32-s3-touch-lcd-1-85`, `waveshare/esp32-s3-touch-lcd-1-85c` |
 | `lcd-tile-factory-demo` | [Waveshare 1.47 and 1.54 Touch LCD Factory Demo](https://esphub.ai/projects/dbab3836-8d3b-41be-b2f3-caf377253b63) | `waveshare/esp32-c6-touch-lcd-1-47`, `waveshare/esp32-s3-touch-lcd-1-47`, `waveshare/esp32-s3-touch-lcd-1-54` |
 | `lcd-1-69-lvgl-widgets-demo` | [ESP32-S3-Touch-LCD-1.69 LVGL Widgets Demo](https://esphub.ai/projects/484489b5-767c-428c-a27b-78a3bb8f8d2c) | `waveshare/esp32-s3-touch-lcd-1-69` |

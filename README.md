@@ -35,12 +35,12 @@ EspHub projects and firmware examples for Waveshare ESP32 Touch LCD series.
 - `waveshare/esp32-s3-touch-lcd-7b`
 - `waveshare/esp32-s3-touch-lcd-7c-box`
 
-## Projects (18)
+## Projects (19)
 
 | Slug | Name | Boards |
 | --- | --- | --- |
-| `lcd-rgb-diagnostics` | [Waveshare Touch LCD RGB Diagnostics](https://esphub.ai/projects/ee79bd77-5a30-4206-ac04-6744737b9a1c) | `waveshare/esp32-s3-touch-lcd-2-1`, `waveshare/esp32-s3-touch-lcd-2-1b`, `waveshare/esp32-s3-touch-lcd-2-8b`, `waveshare/esp32-s3-touch-lcd-2-8c` |
 | `lcd-2-8-music-test` | [Waveshare Touch LCD 2.8 Diagnostics and Music](https://esphub.ai/projects/4fd1054c-a16f-4bfe-961e-8715350cc9e0) | `waveshare/esp32-s3-touch-lcd-2-8` |
+| `lcd-rgb-diagnostics` | [Waveshare Touch LCD RGB Diagnostics](https://esphub.ai/projects/ee79bd77-5a30-4206-ac04-6744737b9a1c) | `waveshare/esp32-s3-touch-lcd-2-1`, `waveshare/esp32-s3-touch-lcd-2-1b`, `waveshare/esp32-s3-touch-lcd-2-8b`, `waveshare/esp32-s3-touch-lcd-2-8c` |
 | `lcd-1-46-backlight` | ESP32-S3-Touch-LCD-1.46 Series Backlight | `waveshare/esp32-s3-touch-lcd-1-46`, `waveshare/esp32-s3-touch-lcd-1-85c` |
 | `lcd-2-1b-backlight` | ESP32-S3-Touch-LCD-2.1B Series Backlight | `waveshare/esp32-s3-touch-lcd-2-1b`, `waveshare/esp32-s3-touch-lcd-2-8b`, `waveshare/esp32-s3-touch-lcd-3-5`, `waveshare/esp32-s3-touch-lcd-3-5b` |
 | `boot-button` | ESP32-S3-Touch-LCD-4 Boot Button | `waveshare/esp32-s3-touch-lcd-4` |
@@ -53,6 +53,7 @@ EspHub projects and firmware examples for Waveshare ESP32 Touch LCD series.
 | `lcd-5b-display-color-bars` | ESP32-S3-Touch-LCD-5B Display Color Bars | `waveshare/esp32-s3-touch-lcd-5b` |
 | `lcd-1-28-hello-display` | ESP32-S3-Touch-LCD-1.28 Hello Display | `waveshare/esp32-s3-touch-lcd-1-28` |
 | `lcd-1-47-hello-display` | ESP32-S3-Touch-LCD-1.47 Hello Display | `waveshare/esp32-s3-touch-lcd-1-47` |
+| `lcd-2-camera-preview` | [ESP32-S3-Touch-LCD-2 Camera Preview](https://esphub.ai/projects/6614d69e-a8f1-46ad-a59a-aa5ebc9d6b98) | `waveshare/esp32-s3-touch-lcd-2` |
 | `lcd-2-hello-display` | ESP32-S3-Touch-LCD-2 Hello Display | `waveshare/esp32-s3-touch-lcd-2` |
 | `lcd-2-8-hello-display` | ESP32-S3-Touch-LCD-2.8 Hello Display | `waveshare/esp32-s3-touch-lcd-2-8` |
 | `lcd-3-49-v2-factory-demo` | [ESP32-S3-Touch-LCD-3.49 Factory Demo (v2)](https://esphub.ai/projects/d7a5171b-a1e2-4083-b451-aac9f46ac8c1) | `waveshare/esp32-s3-touch-lcd-3-49` |

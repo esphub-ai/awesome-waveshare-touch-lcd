@@ -1,0 +1,18 @@
+{
+  "id": "6614d69e-a8f1-46ad-a59a-aa5ebc9d6b98",
+  "name": "ESP32-S3-Touch-LCD-2 Camera Preview",
+  "description": "Waveshare’s native ESP-IDF camera demo displays live OV5640 video on the 240 × 320 LCD. Requires an OV5640 module. The cover shows a simulated camera input rendered by the original LVGL preview.",
+  "boards": [
+    "waveshare/esp32-s3-touch-lcd-2"
+  ],
+  "tags": [
+    "example"
+  ],
+  "upstream": "https://github.com/waveshareteam/ESP32-S3-Touch-LCD-2/tree/20fe5d7ca263321e005d36e4bec72b9c793df6f4/examples/esp-idf/05_lvgl_camera",
+  "images": [
+    {
+      "file": "images/cover.png",
+      "is_cover": true
+    }
+  ]
+}

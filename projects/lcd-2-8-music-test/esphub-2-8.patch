@@ -111,3 +111,13 @@
      list(APPEND DEMO_SOURCES ${DEMO_MUSIC_SOURCES})
      set_source_files_properties(${DEMO_MUSIC_SOURCES} COMPILE_FLAGS "-Wno-format")
    endif()
+--- a/ESP-IDF/ESP32-S3-Touch-LCD-2.8-Test/main/Audio_Driver/PCM5101.h
++++ b/ESP-IDF/ESP32-S3-Touch-LCD-2.8-Test/main/Audio_Driver/PCM5101.h
+@@ -2,7 +2,6 @@
+ 
+ #include "esp_log.h" 
+ #include "esp_check.h" 
+-#include "unity.h" 
+ #include "audio_player.h" 
+ #include "driver/gpio.h" 
+ #include "freertos/semphr.h" 

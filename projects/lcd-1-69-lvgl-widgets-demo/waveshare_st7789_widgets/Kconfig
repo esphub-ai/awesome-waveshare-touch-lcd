@@ -1,0 +1,18 @@
+# The dependency resolver inspects LVGL 9 decoder conditions when considering
+# esp_lvgl_port's supported versions. The pinned LVGL 8.4 does not define them.
+# Visible defaults let kconfgen export the disabled flags to sdkconfig.json.
+menu "LVGL 8 dependency compatibility"
+
+config LV_USE_LIBJPEG_TURBO
+    bool "LVGL 9 JPEG Turbo decoder"
+    default n
+
+config LV_USE_LIBPNG
+    bool "LVGL 9 PNG decoder"
+    default n
+
+config LV_USE_LZ4
+    bool "LVGL 9 LZ4 decoder"
+    default n
+
+endmenu

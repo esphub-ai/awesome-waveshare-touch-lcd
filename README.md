@@ -65,3 +65,27 @@ Hold the listed button while powering on the board. Keep it pressed until the ap
 | `waveshare/esp32-s3-touch-lcd-1-54` | PLUS |
 
 For an in-app **Return to EspHub Bootloader** action, include `eh_agent.h` and call `eh_enter_bootloader()` after `eh_agent_start()` succeeds. The device restarts on success. If the call returns an error, report it in the application.
+
+## Build Inputs: `EH_BOARD_ID` and `partitions.json`
+
+Every build passes the target board as the CMake cache variable `-DEH_BOARD_ID=<vendor/board>` (for example `waveshare/esp32-s3-touch-lcd-2-8`) and as the environment variable `EH_BOARD_ID`. Multi-board projects use it to pick per-board sources or configuration:
+
+- Component `CMakeLists.txt`: prefer `$ENV{EH_BOARD_ID}` (also set during ESP-IDF's requirement-expansion pass); the cache variable `${EH_BOARD_ID}` is available in the normal configure pass.
+- `idf_component.yml`: `${EH_BOARD_ID}` is expanded from the environment, like `${EH_PROJECT_DIR}`.
+
+By default the 16 MiB layout gives the application an 8 MiB slot at `0x220000` followed by the LittleFS `data` partition. A project that needs extra data partitions (ESP-SR `model`, assets, FAT, SPIFFS) adds `projects/<slug>/partitions.json`, which replaces everything after the bootloader slots:
+
+```json
+{
+  "app_slot_size": 8388608,
+  "partitions": [
+    { "label": "model", "type": "data", "subtype": "spiffs", "size": 3145728, "image": true },
+    { "label": "data", "type": "data", "subtype": "littlefs", "size": 1048576 }
+  ]
+}
+```
+
+- `app_slot_size`: app slot in bytes, a multiple of 64 KiB, starting at `0x220000`.
+- `partitions`: up to 15 data partitions laid out in order right after the app slot. `label` matches `[A-Za-z0-9._-]{1,15}` and cannot reuse `nvs`, `otadata`, `phy_init`, `launcher_a`, `launcher_b` or `app`; `type` is `data` (default); `subtype` is a name (`fat`, `spiffs`, `littlefs`, `nvs`, `undefined`, ...) or a hex string such as `"0x40"`; `size` is a multiple of 4 KiB. Include a `data` LittleFS entry yourself if the firmware still needs it.
+- The app slot plus all partitions must fit in 14,024,704 bytes (`0xD60000`) and in the board's flash.
+- `image: true` marks a partition whose raw image is produced by the build. The project's CMake must register it with ESP-IDF's flash targets (for example `spiffs_create_partition_image(<label> <dir> FLASH_IN_PROJECT)`, `fatfs_create_rawflash_image(...)`, `littlefs_create_partition_image(...)` or `esptool_py_flash_to_partition(flash <label> <file>)`). The build then runs `idf.py build` instead of `idf.py app`, reads the image at that partition's offset from `flasher_args.json`, and publishes it with the release. Partitions without `image` are created empty.

@@ -13,7 +13,13 @@ import {
   syncProjectMetadata,
   validateReleaseBuild,
 } from "../scripts/publish.mjs";
-import { detectImageContentType, supportedBoards, validateRepo } from "../scripts/validate.mjs";
+import {
+  detectImageContentType,
+  loadProject,
+  parseDataSubtype,
+  supportedBoards,
+  validateRepo,
+} from "../scripts/validate.mjs";
 
 const sha256 = (bytes) => createHash("sha256").update(bytes).digest("hex");
 
@@ -85,6 +91,85 @@ test("repository passes full manifest and entrypoint validation", async () => {
   assert.equal(totalTargets, 20);
 });
 
+test("parseDataSubtype accepts named and numeric data subtypes", () => {
+  assert.equal(parseDataSubtype("littlefs"), 0x83);
+  assert.equal(parseDataSubtype(" SPIFFS "), 0x82);
+  assert.equal(parseDataSubtype("fat"), 0x81);
+  assert.equal(parseDataSubtype("0x40"), 0x40);
+  assert.equal(parseDataSubtype(0x41), 0x41);
+  assert.equal(parseDataSubtype("0xff"), null);
+  assert.equal(parseDataSubtype(255), null);
+  assert.equal(parseDataSubtype("model"), null);
+  assert.equal(parseDataSubtype(true), null);
+});
+
+test("loadProject validates optional partitions.json tail layouts", async () => {
+  const work = await mkdtemp(join(tmpdir(), "esphub-partitions-test-"));
+  const dir = join(work, "projects", "demo");
+  await mkdir(dir, { recursive: true });
+  await writeFile(join(dir, "main.c"), "void app_main(void) {}\n");
+  await writeFile(
+    join(dir, "project.json"),
+    JSON.stringify({ name: "Demo", description: "Test", boards: ["waveshare/esp32-s3-touch-lcd-1-46"] }),
+  );
+  const load = () => loadProject("demo", { root: work, allowMissingId: true });
+  const writeLayout = (layout) => writeFile(join(dir, "partitions.json"), JSON.stringify(layout));
+  try {
+    assert.equal((await load()).partitions, undefined);
+
+    await writeLayout({
+      app_slot_size: 0x800000,
+      partitions: [
+        { label: "model", type: "data", subtype: "spiffs", size: 0x300000, image: true },
+        { label: "data", subtype: "littlefs", size: 0x100000 },
+      ],
+    });
+    assert.deepEqual((await load()).partitions, {
+      app_slot_size: 0x800000,
+      partitions: [
+        { label: "model", type: 1, subtype: 0x82, size: 0x300000, image: true },
+        { label: "data", type: 1, subtype: 0x83, size: 0x100000, image: false },
+      ],
+    });
+
+    await writeLayout({
+      app_slot_size: 0x800000,
+      partitions: [{ label: "data", subtype: "littlefs", size: 0x5e0000 }],
+    });
+    assert.equal((await load()).partitions.partitions[0].size, 0x5e0000);
+
+    const invalid = [
+      [{ app_slot_size: 0x800001, partitions: [] }, /invalid app_slot_size/],
+      [{ app_slot_size: 0x800000, partitions: [], extra: 1 }, /unexpected key/],
+      [{ app_slot_size: 0x800000, partitions: [{ label: "nvs", subtype: "nvs", size: 4096 }] }, /reserved/],
+      [
+        {
+          app_slot_size: 0x800000,
+          partitions: [
+            { label: "a", subtype: "fat", size: 4096 },
+            { label: "a", subtype: "fat", size: 4096 },
+          ],
+        },
+        /duplicate/,
+      ],
+      [{ app_slot_size: 0x800000, partitions: [{ label: "a", subtype: "fat", size: 4095 }] }, /size/],
+      [{ app_slot_size: 0x800000, partitions: [{ label: "a", subtype: "bogus", size: 4096 }] }, /subtype/],
+      [{ app_slot_size: 0x800000, partitions: [{ label: "a", type: "app", subtype: "fat", size: 4096 }] }, /type/],
+      [{ app_slot_size: 0x800000, partitions: [{ label: "a", subtype: "fat", size: 4096, image: "yes" }] }, /image/],
+      [
+        { app_slot_size: 0x800000, partitions: [{ label: "a", subtype: "fat", size: 0x600000 }] },
+        /exceeds 16 MiB mutable tail/,
+      ],
+    ];
+    for (const [layout, pattern] of invalid) {
+      await writeLayout(layout);
+      await assert.rejects(load(), pattern, JSON.stringify(layout));
+    }
+  } finally {
+    await rm(work, { recursive: true, force: true });
+  }
+});
+
 test("detectImageContentType checks magic headers and extensions", () => {
   assert.equal(detectImageContentType(makeFakeWebp(), "cover.webp"), "image/webp");
   assert.equal(detectImageContentType(makeFakeWebp(), "cover.png"), null);
@@ -130,6 +215,16 @@ test("planBuilds handles initial push, code edits, metadata-only edits, shared i
   assert.deepEqual(metaOnly.metadataProjects, [sample.slug]);
   assert.deepEqual(metaOnly.shards, []);
   assert.equal(metaOnly.publish, true);
+
+  for (const rest of ["partitions.json", "assets/logo.png", "idf_component.yml"]) {
+    const tailEdit = planBuilds({
+      allProjects: all,
+      changedFiles: [`projects/${sample.slug}/${rest}`],
+      eventName: "pull_request",
+      sha,
+    });
+    assert.deepEqual(tailEdit.buildProjects, [sample.slug], `${rest} must be a build input`);
+  }
 
   const sharedEdit = planBuilds({
     allProjects: all,
@@ -287,6 +382,19 @@ test("syncProjectMetadata and publishReleaseDir exercise EspHub /v1 publish flow
       const uploaded = staged.get(parsed.app.upload_id);
       assert.ok(uploaded);
       assert.equal(sha256(uploaded.bytes), parsed.app.sha256);
+      assert.equal(uploaded.contentType, "application/octet-stream");
+      assert.equal(uploaded.bytes.length, parsed.app.size);
+      if (parsed.partitions) {
+        for (const part of parsed.partitions) {
+          if (part.upload_id) {
+            const pUp = staged.get(part.upload_id);
+            assert.ok(pUp, `missing staged upload for partition ${part.label}`);
+            assert.equal(pUp.contentType, "application/octet-stream");
+            assert.equal(pUp.bytes.length, part.image_size);
+            assert.equal(sha256(pUp.bytes), part.sha256);
+          }
+        }
+      }
       res.statusCode = 201;
       res.end(
         JSON.stringify({
@@ -294,6 +402,8 @@ test("syncProjectMetadata and publishReleaseDir exercise EspHub /v1 publish flow
           board_id: parsed.board_id,
           version: parsed.version,
           promoted: parsed.promote,
+          app_slot_size: parsed.app_slot_size ?? null,
+          partitions: parsed.partitions ?? [],
         }),
       );
       return;
@@ -382,6 +492,80 @@ test("syncProjectMetadata and publishReleaseDir exercise EspHub /v1 publish flow
     assert.equal(release.status, 201);
     assert.equal(release.body.version, "0.1.0");
     assert.equal(release.body.promoted, true);
+    assert.equal(release.body.app_slot_size, null);
+    assert.deepEqual(release.body.partitions, []);
+
+    // Publish a release with a custom app_slot_size and raw tail partition images
+    const distPartDir = join(work, "dist-partitions");
+    await mkdir(join(distPartDir, "partitions"), { recursive: true });
+    const modelBytes = Buffer.alloc(1024, 0xaa);
+    const storageBytes = Buffer.alloc(2048, 0xbb);
+    await writeFile(join(distPartDir, "app.bin"), appBytes);
+    await writeFile(join(distPartDir, "partitions", "model.bin"), modelBytes);
+    await writeFile(join(distPartDir, "partitions", "storage.bin"), storageBytes);
+    const partBuild = {
+      project_slug: "rgb-blink",
+      project_id: projectId,
+      board_id: "waveshare/esp32-s3-touch-lcd-1-46",
+      soc: "esp32s3",
+      version: "0.2.0",
+      sdk_version: "8.2.0",
+      idf_version: "5.5.4",
+      source_revision: "f".repeat(40),
+      app_slot_size: 7602176,
+      app: {
+        file: "app.bin",
+        size: appBytes.length,
+        sha256: sha256(appBytes),
+        elf_sha256: "12".repeat(32),
+      },
+      partitions: [
+        {
+          label: "model",
+          type: 1,
+          subtype: 0x82,
+          size: 3276800,
+          file: "partitions/model.bin",
+          image_size: modelBytes.length,
+          sha256: sha256(modelBytes),
+        },
+        {
+          label: "storage",
+          type: 1,
+          subtype: 0x83,
+          size: 3072000,
+          file: "partitions/storage.bin",
+          image_size: storageBytes.length,
+          sha256: sha256(storageBytes),
+        },
+        { label: "data", type: 1, subtype: 0x83, size: 65536 },
+      ],
+    };
+    await writeFile(join(distPartDir, "build.json"), JSON.stringify(partBuild));
+    const partRelease = await publishReleaseDir({
+      dir: distPartDir,
+      apiUrl,
+      apiKey: "ak_test_personal_key",
+      promote: true,
+    });
+    assert.equal(partRelease.status, 201);
+    assert.equal(partRelease.body.app_slot_size, 7602176);
+    assert.deepEqual(
+      partRelease.body.partitions.map((p) => [p.label, p.subtype, p.size, p.image_size ?? null]),
+      [
+        ["model", 0x82, 3276800, 1024],
+        ["storage", 0x83, 3072000, 2048],
+        ["data", 0x83, 65536, null],
+      ],
+    );
+    assert.equal(partRelease.body.partitions[2].upload_id, undefined);
+
+    // Tampered partition image must be rejected before any upload
+    await writeFile(join(distPartDir, "partitions", "model.bin"), Buffer.alloc(1024, 0xcc));
+    await assert.rejects(
+      publishReleaseDir({ dir: distPartDir, apiUrl, apiKey: "ak_test_personal_key", promote: true }),
+      /does not match image_size or sha256/,
+    );
 
     const tmpRepo = join(work, "repo");
     await mkdir(join(tmpRepo, "projects", "demo"), { recursive: true });

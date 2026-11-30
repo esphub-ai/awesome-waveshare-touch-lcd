@@ -1,0 +1,31 @@
+{
+  "id": "d89dd7b6-dc75-4eb5-aa8e-f86a99e03fac",
+  "name": "Waveshare Brookesia Phone for Touch LCD 1.83 and 4B",
+  "description": "Waveshare’s native ESP-Brookesia Phone demo for the ESP32-S3-Touch-LCD-1.83 and 4B, with its original launcher, calculator, drawing panel, music player and sample apps. Five vendor demo tracks ship in the SPIFFS partition.",
+  "boards": [
+    "waveshare/esp32-s3-touch-lcd-1-83",
+    "waveshare/esp32-s3-touch-lcd-4b"
+  ],
+  "tags": [
+    "example"
+  ],
+  "upstream": "https://github.com/waveshareteam/ESP32-S3-Touch-LCD-1.83/tree/011c734bdab6c77f27e7b1c7bb1c37408f3f4478/examples/esp-idf/03_esp-brookesia",
+  "images": [
+    {
+      "file": "images/lcd-4b-launcher.png",
+      "is_cover": true
+    },
+    {
+      "file": "images/lcd-4b-music.png"
+    },
+    {
+      "file": "images/lcd-1-83-launcher.png"
+    },
+    {
+      "file": "images/lcd-1-83-calculator.png"
+    },
+    {
+      "file": "images/lcd-1-83-drawpanel.png"
+    }
+  ]
+}

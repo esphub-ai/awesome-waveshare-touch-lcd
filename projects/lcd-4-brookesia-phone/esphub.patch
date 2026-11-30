@@ -1,0 +1,10 @@
+diff --git a/examples/esp-idf/08_ESP32-S3-Touch-LCD-4-esp-brookesia/components/apps/CMakeLists.txt b/examples/esp-idf/08_ESP32-S3-Touch-LCD-4-esp-brookesia/components/apps/CMakeLists.txt
+--- a/examples/esp-idf/08_ESP32-S3-Touch-LCD-4-esp-brookesia/components/apps/CMakeLists.txt
++++ b/examples/esp-idf/08_ESP32-S3-Touch-LCD-4-esp-brookesia/components/apps/CMakeLists.txt
+@@ -13,4 +13,4 @@
+         -Wno-format
+-        -Wno-incompatible-pointer-types
+-        -Wno-int-conversion
++        $<$<COMPILE_LANGUAGE:C>:-Wno-incompatible-pointer-types>
++        $<$<COMPILE_LANGUAGE:C>:-Wno-int-conversion>
+         -DLV_LVGL_H_INCLUDE_SIMPLE)

@@ -58,6 +58,7 @@ test("repository passes full manifest and entrypoint validation", async () => {
   assert.match(sdk.tag, /^v\d+\.\d+\.\d+/);
   const expectedSlugs = [
     "boot-button",
+    "brookesia-phone",
     "c6-touch-lcd-1-47-chip-info",
     "dualeye-1-28-factory-demo",
     "lcd-1-28-hello-display",
@@ -77,6 +78,7 @@ test("repository passes full manifest and entrypoint validation", async () => {
     "lcd-3-5-series-factory-demo",
     "lcd-4-3-display-color-bars",
     "lcd-4-3b-display-color-bars",
+    "lcd-4-brookesia-phone",
     "lcd-5-display-color-bars",
     "lcd-5b-display-color-bars",
     "lcd-rgb-lvgl-widgets-demo",
@@ -96,7 +98,7 @@ test("repository passes full manifest and entrypoint validation", async () => {
     }
     assert.equal(p.repo_path, `projects/${p.slug}`);
   }
-  assert.equal(totalTargets, 37);
+  assert.equal(totalTargets, 40);
 });
 
 test("parseDataSubtype accepts named and numeric data subtypes", () => {
@@ -197,7 +199,7 @@ test("planBuilds handles initial push, code edits, metadata-only edits, shared i
   const initial = planBuilds({ allProjects: all, changedFiles: null, sha });
   assert.equal(initial.version, "a".repeat(12));
   assert.equal(initial.buildProjects.length, all.length);
-  assert.equal(initial.buildTargets.length, 37);
+  assert.equal(initial.buildTargets.length, 40);
   assert.equal(initial.publish, true);
 
   const singleEdit = planBuilds({
@@ -240,7 +242,7 @@ test("planBuilds handles initial push, code edits, metadata-only edits, shared i
     eventName: "pull_request",
     sha,
   });
-  assert.equal(sharedEdit.buildTargets.length, 37);
+  assert.equal(sharedEdit.buildTargets.length, 40);
 
   const boardFiltered = planBuilds({
     allProjects: all,
@@ -262,7 +264,7 @@ test("planBuilds handles initial push, code edits, metadata-only edits, shared i
     sha,
   });
   assert.equal(tagged.version, "1.2.3");
-  assert.equal(tagged.buildTargets.length, 37);
+  assert.equal(tagged.buildTargets.length, 40);
   assert.equal(tagged.publish, true);
 });
 

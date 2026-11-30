@@ -1,0 +1,3 @@
+dependencies:
+  waveshare_rgb_widgets:
+    path: "${EH_PROJECT_DIR}/waveshare_rgb_widgets"

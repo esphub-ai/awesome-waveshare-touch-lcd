@@ -1,0 +1,194 @@
+--- a/examples/ESP-IDF/16_LVGL_UI/main/CMakeLists.txt
++++ b/examples/ESP-IDF/16_LVGL_UI/main/CMakeLists.txt
+@@ -21,6 +21,12 @@
+    )
+ idf_component_register( SRCS ${srcs}
+                        INCLUDE_DIRS ${include_dirs}
++    PRIV_REQUIRES eh_agent nvs_flash esp_wifi esp_event esp_netif mbedtls lwip
++        driver esp_lcd lvgl lvgl_port rgb_lcd_port touch gpio i2c io_extension sd twai usart
+                        )
+-idf_component_get_property(lvgl_lib lvgl__lvgl COMPONENT_LIB)
+-target_compile_options(${lvgl_lib} PRIVATE -Wno-format)
+\ No newline at end of file
++if(NOT CMAKE_BUILD_EARLY_EXPANSION)
++    set_source_files_properties(main.c PROPERTIES COMPILE_DEFINITIONS "app_main=waveshare_native_main")
++    idf_component_get_property(lvgl_lib lvgl__lvgl COMPONENT_LIB)
++    target_compile_options(${lvgl_lib} PRIVATE -Wno-format)
++    target_compile_options(${COMPONENT_LIB} PRIVATE -Wno-error=deprecated-declarations -Wno-error=format)
++endif()
+--- a/examples/ESP-IDF/16_LVGL_UI/main/user/add_password/add_password.c
++++ b/examples/ESP-IDF/16_LVGL_UI/main/user/add_password/add_password.c
+@@ -12,11 +12,6 @@
+ // Initialize NVS (Non-Volatile Storage)
+ esp_err_t init_nvs() {
+     esp_err_t err = nvs_flash_init();
+-    if (err == ESP_ERR_NVS_NO_FREE_PAGES || err == ESP_ERR_NVS_NEW_VERSION_FOUND) {
+-        // Erase and re-initialize if no free pages or new version found
+-        ESP_ERROR_CHECK(nvs_flash_erase());
+-        err = nvs_flash_init();
+-    }
+     // Open NVS for reading
+     nvs_handle_t nvs_handle;
+     err = nvs_open(NVS_NAMESPACE, NVS_READONLY, &nvs_handle);
+--- a/examples/ESP-IDF/16_LVGL_UI/main/user/wifi/wifi.c
++++ b/examples/ESP-IDF/16_LVGL_UI/main/user/wifi/wifi.c
+@@ -1,6 +1,8 @@
+ #include "ui.h"
+ #include "rgb_lcd_port.h"
+ #include "wifi.h"
++#include "eh_agent.h"
++#include "mbedtls/platform_util.h"
+ #include "lvgl_port.h"
+ 
+ const char *TAG_AP = "WiFi SoftAP";  // Tag for SoftAP mode
+@@ -58,10 +60,10 @@
+ void wifi_init(void)
+ {
+     // Initialize the TCP/IP stack
+-    ESP_ERROR_CHECK(esp_netif_init());
++
+     
+     // Create the default event loop
+-    ESP_ERROR_CHECK(esp_event_loop_create_default());
++    // EspHub already initialized the default event loop.
+ 
+     // Initialize the Wi-Fi driver with default configuration
+     wifi_init_config_t cfg = WIFI_INIT_CONFIG_DEFAULT();
+@@ -96,7 +98,26 @@
+ // Wi-Fi task to handle scanning, station, and AP modes
+ void wifi_task(void *arg)
+ {
+-    wifi_init();  // Initialize the Wi-Fi
++    wifi_init();
++    eh_wifi_config_t preferred = {0};
++    if (eh_wifi_list(&preferred, 1) == 1) {
++        wifi_config_t config = {0};
++        memcpy(config.sta.ssid, preferred.ssid, strnlen(preferred.ssid, sizeof(config.sta.ssid)));
++        memcpy(config.sta.password, preferred.password, strnlen(preferred.password, sizeof(config.sta.password)));
++        mbedtls_platform_zeroize(&preferred, sizeof(preferred));
++        wifi_open_sta();
++        esp_err_t result = esp_wifi_set_config(WIFI_IF_STA, &config);
++        mbedtls_platform_zeroize(&config, sizeof(config));
++        if (result == ESP_OK) {
++            result = esp_wifi_connect();
++        }
++        if (result != ESP_OK) {
++            ESP_LOGW(TAG_STA, "Unable to connect to saved EspHub network: %s", esp_err_to_name(result));
++        }
++        lvgl_port_lock(-1);
++        lv_obj_add_state(ui_WIFI_OPEN, LV_STATE_CHECKED);
++        lvgl_port_unlock();
++    }
+ 
+     static uint8_t connection_num = 0;  // Variable to track the number of connected stations
+ 
+--- a/examples/ESP-IDF/16_LVGL_UI/main/user/wifi/wifi_sta.c
++++ b/examples/ESP-IDF/16_LVGL_UI/main/user/wifi/wifi_sta.c
+@@ -1,5 +1,6 @@
+ #include "ui.h"
+ #include "wifi.h"
++#include "eh_agent.h"
+ 
+ static esp_netif_t *sta_netif;
+ 
+@@ -147,8 +148,6 @@
+     // Get the current Wi-Fi station configuration
+     ESP_ERROR_CHECK(esp_wifi_get_config(WIFI_IF_STA, &sta_config));
+ 
+-    // Log the current SSID and password (disabled by default)
+-    // ESP_LOGI(TAG_STA, "GET: SSID:%s, password:%s", sta_config.sta.ssid, sta_config.sta.password);
+ 
+     while (1)
+     {
+@@ -165,7 +164,7 @@
+ 
+                 // Log the obtained IP address and indicate successful connection
+                 ESP_LOGI("WiFi", "Connected with IP: " IPSTR, IP2STR(&ip_info.ip));
+-                ESP_LOGI(TAG_STA, "Connected to AP SSID:%s, password:%s", sta_config.sta.ssid, sta_config.sta.password);
++                ESP_LOGI(TAG_STA, "Connected to AP SSID:%.32s", sta_config.sta.ssid);
+                 connection_flag = true;  // Set the connection flag to true
+ 
+                 s_retry_num = 0;  // Reset retry counter on successful connection
+@@ -185,8 +184,7 @@
+                     s_retry_num = 0;
+                     lv_timer_t *t = lv_timer_create(wifi_ok_cb, 100, NULL);  // Update the UI every 100ms
+                     lv_timer_set_repeat_count(t, 1);
+-                    ESP_LOGI(TAG_STA, "Failed to connect to SSID:%s, password:%s",
+-                            sta_config.sta.ssid, sta_config.sta.password);
++                    ESP_LOGI(TAG_STA, "Failed to connect to SSID:%.32s", sta_config.sta.ssid);
+                     break;  // Exit the loop after failed retries
+                 }
+ 
+@@ -222,8 +220,8 @@
+     };
+     
+     // Copy ssid and password to the wifi_config structure
+-    strcpy((char *)wifi_config.sta.ssid, (const char *)ssid);
+-    strcpy((char *)wifi_config.sta.password, (const char *)pwd);
++    memcpy(wifi_config.sta.ssid, ssid, strnlen((const char *)ssid, sizeof(wifi_config.sta.ssid)));
++    memcpy(wifi_config.sta.password, pwd, strnlen((const char *)pwd, sizeof(wifi_config.sta.password)));
+ 
+     // Set WiFi configuration
+     ESP_ERROR_CHECK(esp_wifi_set_config(WIFI_IF_STA, &wifi_config));
+@@ -237,6 +235,9 @@
+         vTaskDelay(pdMS_TO_TICKS(100));
+     }
+     WIFI_CONNECTION_DONE = false;
++    if (connection_flag) {
++        ESP_ERROR_CHECK_WITHOUT_ABORT(eh_wifi_add((const char *)ssid, (const char *)pwd, false));
++    }
+     
+ }
+ 
+--- a/examples/ESP-IDF/16_LVGL_UI/main/user/wifi/wifi_ap.c
++++ b/examples/ESP-IDF/16_LVGL_UI/main/user/wifi/wifi_ap.c
+@@ -19,9 +19,9 @@
+     };
+ 
+     // Copy SSID and password to the Wi-Fi configuration
+-    strcpy((char *)wifi_ap_config.ap.ssid, (const char *)ssid);
++    memcpy(wifi_ap_config.ap.ssid, ssid, strnlen((const char *)ssid, sizeof(wifi_ap_config.ap.ssid)));
+     wifi_ap_config.ap.ssid_len = strlen((const char *)ssid); // Set SSID length
+-    strcpy((char *)wifi_ap_config.ap.password, (const char *)pwd);
++    memcpy(wifi_ap_config.ap.password, pwd, strnlen((const char *)pwd, sizeof(wifi_ap_config.ap.password)));
+ 
+     // If password is empty, set the AP to open authentication (no password)
+     if (strlen((const char *)pwd) == 0) {
+@@ -31,8 +31,8 @@
+     // Set the Wi-Fi AP configuration
+     ESP_ERROR_CHECK(esp_wifi_set_config(WIFI_IF_AP, &wifi_ap_config));
+ 
+-    ESP_LOGI(TAG_AP, "wifi_init_softap finished. SSID:%s password:%s channel:%d",
+-             ssid, pwd, channel);
++    ESP_LOGI(TAG_AP, "wifi_init_softap finished. SSID:%.32s channel:%d",
++             ssid, channel);
+     // Uncomment the next line to enable NAT (Network Address Translation) for the AP
+     // wifi_napt_enable();
+ }
+@@ -68,8 +68,7 @@
+         {
+             // Save the current STA configuration
+             ESP_ERROR_CHECK(esp_wifi_get_config(WIFI_IF_STA, &sta_config));
+-            ESP_LOGI(TAG_STA, "GET: SSID:%s, password:%s",
+-                    sta_config.sta.ssid, sta_config.sta.password);
++            ESP_LOGI(TAG_STA, "GET: SSID:%.32s", sta_config.sta.ssid);
+             printf("AP esp_wifi_connect \r\n");
+             
+             // Set the STA configuration back and reconnect
+--- a/examples/ESP-IDF/16_LVGL_UI/main/ui/ui_events.c
++++ b/examples/ESP-IDF/16_LVGL_UI/main/ui/ui_events.c
+@@ -137,8 +137,12 @@
+ 	// Convert the data for CAN message
+ 	static twai_message_t message;
+ 	message.identifier = strtoul(id, NULL, 16);   // Convert ID from string to unsigned long (hexadecimal)
+-	message.data_length_code = atoi(len);          // Convert data length from string to integer
+-	string_to_hex(data, message.data, MAX_HEX_DATA);  // Convert data from string to hexadecimal format
++	const int data_length = atoi(len);
++    if (data_length < 0 || data_length > sizeof(message.data)) {
++        return;
++    }
++    message.data_length_code = data_length;          // Convert data length from string to integer
++	string_to_hex(data, message.data, sizeof(message.data));  // Convert data from string to hexadecimal format
+ 	/*此处可以添加如何输出格式错误，就不进行发送，否则会导致系统重启 */
+ 	// Send the CAN message
+ 	can_write_Byte(message);  // Transmit the message using the CAN interface

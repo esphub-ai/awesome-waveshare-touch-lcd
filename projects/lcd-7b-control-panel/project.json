@@ -1,0 +1,21 @@
+{
+  "id": "73a9ebac-b5c2-444f-b057-c39061d4f3f8",
+  "name": "Waveshare Touch LCD 7B Control Panel",
+  "description": "Official LVGL UI featuring local login, Wi-Fi station and hotspot, RS485, CAN and PWM panels.",
+  "boards": [
+    "waveshare/esp32-s3-touch-lcd-7b"
+  ],
+  "tags": [
+    "example"
+  ],
+  "upstream": "https://github.com/waveshareteam/ESP32-S3-Touch-LCD-7B/tree/c652c902db607f7ffb376257393cfd7657aa6428/examples/ESP-IDF/16_LVGL_UI",
+  "images": [
+    {
+      "file": "images/cover.png",
+      "is_cover": true
+    },
+    {
+      "file": "images/pwm.png"
+    }
+  ]
+}

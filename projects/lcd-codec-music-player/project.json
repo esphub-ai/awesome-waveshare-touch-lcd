@@ -1,0 +1,19 @@
+{
+  "id": "6fd819f4-0994-413b-8f35-129603fd931a",
+  "name": "Waveshare Touch LCD Codec Music Player",
+  "description": "Official LVGL codec demo for MP3 playback from a microSD card. Place MP3 files in its music folder before boot.",
+  "boards": [
+    "waveshare/esp32-s3-touch-lcd-4-3c",
+    "waveshare/esp32-s3-touch-lcd-7c-box"
+  ],
+  "tags": [
+    "example"
+  ],
+  "upstream": "https://github.com/waveshareteam/ESP32-S3-Touch-LCD-4.3C/tree/d3ad4603483d41fe08b2227ba57ebb3cb6b1e027/examples/esp-idf/13_lvgl_codec",
+  "images": [
+    {
+      "file": "images/cover.png",
+      "is_cover": true
+    }
+  ]
+}

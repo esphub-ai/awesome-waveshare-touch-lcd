@@ -8,5 +8,14 @@
   "tags": [
     "factory"
   ],
-  "upstream": "https://github.com/waveshareteam/ESP32-S3-Touch-LCD-3.49-V2/tree/1c157e6e8e68b89fd4dc400f46bf1724cb64a57e/ESP-IDF/11_FactoryProgram"
+  "upstream": "https://github.com/waveshareteam/ESP32-S3-Touch-LCD-3.49-V2/tree/1c157e6e8e68b89fd4dc400f46bf1724cb64a57e/ESP-IDF/11_FactoryProgram",
+  "images": [
+    {
+      "file": "images/cover.png",
+      "is_cover": true
+    },
+    {
+      "file": "images/backlight.png"
+    }
+  ]
 }

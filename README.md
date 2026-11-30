@@ -35,10 +35,12 @@ EspHub projects and firmware examples for Waveshare ESP32 Touch LCD series.
 - `waveshare/esp32-s3-touch-lcd-7b`
 - `waveshare/esp32-s3-touch-lcd-7c-box`
 
-## Projects (28)
+## Projects (30)
 
 | Slug | Name | Boards |
 | --- | --- | --- |
+| `lcd-7b-control-panel` | [Waveshare Touch LCD 7B Control Panel](https://esphub.ai/projects/73a9ebac-b5c2-444f-b057-c39061d4f3f8) | `waveshare/esp32-s3-touch-lcd-7b` |
+| `lcd-codec-music-player` | [Waveshare Touch LCD Codec Music Player](https://esphub.ai/projects/6fd819f4-0994-413b-8f35-129603fd931a) | `waveshare/esp32-s3-touch-lcd-4-3c`, `waveshare/esp32-s3-touch-lcd-7c-box` |
 | `lcd-2-8-music-test` | [Waveshare Touch LCD 2.8 Diagnostics and Music](https://esphub.ai/projects/4fd1054c-a16f-4bfe-961e-8715350cc9e0) | `waveshare/esp32-s3-touch-lcd-2-8` |
 | `lcd-rgb-diagnostics` | [Waveshare Touch LCD RGB Diagnostics](https://esphub.ai/projects/ee79bd77-5a30-4206-ac04-6744737b9a1c) | `waveshare/esp32-s3-touch-lcd-2-1`, `waveshare/esp32-s3-touch-lcd-2-1b`, `waveshare/esp32-s3-touch-lcd-2-8b`, `waveshare/esp32-s3-touch-lcd-2-8c` |
 | `brookesia-phone` | [Waveshare Brookesia Phone for Touch LCD 1.83 and 4B](https://esphub.ai/projects/d89dd7b6-dc75-4eb5-aa8e-f86a99e03fac) | `waveshare/esp32-s3-touch-lcd-1-83`, `waveshare/esp32-s3-touch-lcd-4b` |

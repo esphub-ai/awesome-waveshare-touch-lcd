@@ -1,0 +1,31 @@
+--- a/example/esp-idf/10_LVGL_CODEC/main/CMakeLists.txt
++++ b/example/esp-idf/10_LVGL_CODEC/main/CMakeLists.txt
+@@ -11,8 +11,14 @@
+ idf_component_register(
+     SRCS ${srcs}
+     INCLUDE_DIRS ${include_dirs}
++    PRIV_REQUIRES eh_agent nvs_flash esp_wifi esp_event esp_netif mbedtls lwip
++        driver esp_lcd lvgl lvgl_port rgb_lcd_port touch gpio i2c io_extension sd speaker_microphone
+     WHOLE_ARCHIVE
+     )
+ 
+-idf_component_get_property(lvgl_lib lvgl__lvgl COMPONENT_LIB)
+-target_compile_options(${lvgl_lib} PRIVATE -Wno-format) 
+\ No newline at end of file
++if(NOT CMAKE_BUILD_EARLY_EXPANSION)
++    set_source_files_properties(main.c PROPERTIES COMPILE_DEFINITIONS "app_main=waveshare_native_main")
++    idf_component_get_property(lvgl_lib lvgl__lvgl COMPONENT_LIB)
++    target_compile_options(${lvgl_lib} PRIVATE -Wno-format)
++    target_compile_options(${COMPONENT_LIB} PRIVATE -Wno-error=deprecated-declarations -Wno-error=format)
++endif()
+--- a/example/esp-idf/10_LVGL_CODEC/main/idf_component.yml
++++ b/example/esp-idf/10_LVGL_CODEC/main/idf_component.yml
+@@ -8,7 +8,7 @@
+ 
+   esp_codec_dev:
+     public: true
+-    version: ~1.3.1
++    version: "1.6.2"
+ 
+   chmorgan/esp-audio-player:
+     version: "1.0.*"

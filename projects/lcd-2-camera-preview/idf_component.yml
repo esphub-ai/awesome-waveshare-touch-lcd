@@ -1,0 +1,3 @@
+dependencies:
+  waveshare_lcd2_camera:
+    path: "${EH_PROJECT_DIR}/waveshare_lcd2_camera"

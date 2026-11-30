@@ -9,11 +9,11 @@ if(NOT CMAKE_BUILD_EARLY_EXPANSION)
 endif()
 
 idf_component_register(SRCS ${sources}
-    PRIV_REQUIRES apps bsp_extra esp-brookesia nvs_flash spiffs)
+    PRIV_REQUIRES apps bsp_extra espressif__esp-brookesia nvs_flash spiffs)
 
 if(NOT CMAKE_BUILD_EARLY_EXPANSION)
     target_compile_options(${COMPONENT_LIB} PRIVATE -Wno-missing-field-initializers)
-    idf_component_get_property(phone_lib esp-brookesia COMPONENT_LIB)
+    idf_component_get_property(phone_lib espressif__esp-brookesia COMPONENT_LIB)
     target_compile_options(${phone_lib} PUBLIC
         "-DESP_BROOKESIA_MEMORY_CUSTOM_MALLOC(x)=heap_caps_aligned_alloc(1, x, MALLOC_CAP_SPIRAM)"
         "-DESP_BROOKESIA_MEMORY_CUSTOM_FREE=free")

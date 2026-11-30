@@ -1,0 +1,3 @@
+dependencies:
+  waveshare_st7789_widgets:
+    path: "${EH_PROJECT_DIR}/waveshare_st7789_widgets"

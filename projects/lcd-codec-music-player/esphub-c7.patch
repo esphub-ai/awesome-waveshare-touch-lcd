@@ -18,3 +18,14 @@
 +    target_compile_options(${lvgl_lib} PRIVATE -Wno-format)
 +    target_compile_options(${COMPONENT_LIB} PRIVATE -Wno-error=deprecated-declarations -Wno-error=format)
 +endif()
+--- a/example/esp-idf/10_LVGL_CODEC/main/idf_component.yml
++++ b/example/esp-idf/10_LVGL_CODEC/main/idf_component.yml
+@@ -8,7 +8,7 @@
+ 
+   esp_codec_dev:
+     public: true
+-    version: ~1.3.1
++    version: "1.6.2"
+ 
+   chmorgan/esp-audio-player:
+     version: "1.0.*"

@@ -35,12 +35,15 @@ EspHub projects and firmware examples for Waveshare ESP32 Touch LCD series.
 - `waveshare/esp32-s3-touch-lcd-7b`
 - `waveshare/esp32-s3-touch-lcd-7c-box`
 
-## Projects (19)
+## Projects (22)
 
 | Slug | Name | Boards |
 | --- | --- | --- |
 | `lcd-7b-control-panel` | [Waveshare Touch LCD 7B Control Panel](https://esphub.ai/projects/73a9ebac-b5c2-444f-b057-c39061d4f3f8) | `waveshare/esp32-s3-touch-lcd-7b` |
 | `lcd-codec-music-player` | [Waveshare Touch LCD Codec Music Player](https://esphub.ai/projects/6fd819f4-0994-413b-8f35-129603fd931a) | `waveshare/esp32-s3-touch-lcd-4-3c`, `waveshare/esp32-s3-touch-lcd-7c-box` |
+| `lcd-1-69-lvgl-widgets-demo` | [ESP32-S3-Touch-LCD-1.69 LVGL Widgets Demo](https://esphub.ai/projects/484489b5-767c-428c-a27b-78a3bb8f8d2c) | `waveshare/esp32-s3-touch-lcd-1-69` |
+| `lcd-rgb-lvgl-widgets-demo` | [Waveshare RGB Touch LCD LVGL Widgets Demo](https://esphub.ai/projects/3a59ef21-d6f0-487d-9910-645880ab9055) | `waveshare/esp32-s3-touch-lcd-4-3`, `waveshare/esp32-s3-touch-lcd-4-3b`, `waveshare/esp32-s3-touch-lcd-5`, `waveshare/esp32-s3-touch-lcd-5b`, `waveshare/esp32-s3-touch-lcd-7` |
+| `dualeye-1-28-factory-demo` | [ESP32-S3-DualEye-Touch-LCD-1.28 Factory Demo](https://esphub.ai/projects/e02068c8-49b3-473c-b787-e020069b76e5) | `waveshare/esp32-s3-dualeye-touch-lcd-1-28` |
 | `lcd-1-46-backlight` | ESP32-S3-Touch-LCD-1.46 Series Backlight | `waveshare/esp32-s3-touch-lcd-1-46`, `waveshare/esp32-s3-touch-lcd-1-85c` |
 | `lcd-2-1b-backlight` | ESP32-S3-Touch-LCD-2.1B Series Backlight | `waveshare/esp32-s3-touch-lcd-2-1b`, `waveshare/esp32-s3-touch-lcd-2-8b`, `waveshare/esp32-s3-touch-lcd-3-5`, `waveshare/esp32-s3-touch-lcd-3-5b` |
 | `boot-button` | ESP32-S3-Touch-LCD-4 Boot Button | `waveshare/esp32-s3-touch-lcd-4` |

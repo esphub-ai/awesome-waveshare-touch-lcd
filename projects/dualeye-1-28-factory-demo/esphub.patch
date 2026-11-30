@@ -1,0 +1,123 @@
+--- a/examples/esp-idf/LCD_06_Music_Player/main/CMakeLists.txt
++++ b/examples/esp-idf/LCD_06_Music_Player/main/CMakeLists.txt
+@@ -53,7 +53,34 @@
+ endif()
+
+-# 注册组件
++# Register Waveshare as a component under EspHub's main entrypoint.
++if(NOT CMAKE_BUILD_EARLY_EXPANSION)
++    set_source_files_properties("main.c" PROPERTIES COMPILE_DEFINITIONS "app_main=waveshare_demo_main")
++endif()
++
+ idf_component_register(
+     SRCS ${SOURCES}
+     INCLUDE_DIRS ${INCLUDE_DIRS}
+-)
++    PRIV_REQUIRES
++        bt
++        chmorgan__esp-audio-player
++        driver
++        eh_agent
++        esp_adc
++        esp_driver_gpio
++        esp_driver_i2c
++        esp_driver_i2s
++        esp_driver_ledc
++        esp_driver_sdmmc
++        esp_driver_spi
++        esp_lcd
++        esp_timer
++        esp_wifi
++        espressif__esp-sr
++        fatfs
++        nvs_flash
++        spi_flash
++        unity)
++
++if(NOT CMAKE_BUILD_EARLY_EXPANSION)
++    target_compile_options(${COMPONENT_LIB} PRIVATE -Wno-error=format -Wno-error=deprecated-declarations)
++endif()
+--- a/examples/esp-idf/LCD_06_Music_Player/main/idf_component.yml
++++ b/examples/esp-idf/LCD_06_Music_Player/main/idf_component.yml
+@@ -1,9 +1,9 @@
+ dependencies:
+   idf: ">=4.4"
+-  lvgl/lvgl: "~8.3.0"
+-  espressif/esp_lcd_touch: "~1.1.2"
+-  espressif/esp_codec_dev: "^1.3.4"
+-  espressif/esp_lcd_gc9a01: "^2.0.2"
+-  espressif/cmake_utilities: "^0.5.3"
+-  espressif/esp_lcd_touch_cst816s: "~1.0.6"
+-  espressif/esp-dsp: "~1.4.2"
+\ No newline at end of file
++  lvgl/lvgl: "==8.3.11"
++  espressif/esp_lcd_touch: "==1.1.2"
++  espressif/esp_codec_dev: "==1.5.2"
++  espressif/esp_lcd_gc9a01: "==2.0.4"
++  espressif/cmake_utilities: "==0.5.3"
++  espressif/esp_lcd_touch_cst816s: "==1.0.6"
++  espressif/esp-dsp: "==1.4.12"
+--- a/examples/esp-idf/LCD_06_Music_Player/main/Simulated_Gesture/Simulated_Gesture.h
++++ b/examples/esp-idf/LCD_06_Music_Player/main/Simulated_Gesture/Simulated_Gesture.h
+@@ -2,5 +2,4 @@
+
+ #include <lvgl.h>
+-#include "lv_conf.h"
+ #include "LVGL_Driver.h"
+ #include "LVGL_Example.h"
+--- a/examples/esp-idf/LCD_06_Music_Player/main/Wireless/Wireless.c
++++ b/examples/esp-idf/LCD_06_Music_Player/main/Wireless/Wireless.c
+@@ -1,3 +1,4 @@
+ #include "Wireless.h"
++#include "eh_agent_ext.h"
+
+ uint16_t BLE_NUM = 0;
+@@ -9,11 +10,4 @@
+ void Wireless_Init(void)
+ {
+-    // Initialize NVS.
+-    esp_err_t ret = nvs_flash_init();
+-    if (ret == ESP_ERR_NVS_NO_FREE_PAGES || ret == ESP_ERR_NVS_NEW_VERSION_FOUND) {
+-        ESP_ERROR_CHECK(nvs_flash_erase());
+-        ret = nvs_flash_init();
+-    }
+-    ESP_ERROR_CHECK( ret );
+     // WiFi
+     xTaskCreatePinnedToCore(
+@@ -38,12 +32,4 @@
+ void WIFI_Init(void *arg)
+ {
+-    esp_netif_init();                                                     
+-    esp_event_loop_create_default();                                      
+-    esp_netif_create_default_wifi_sta();                                 
+-    wifi_init_config_t cfg = WIFI_INIT_CONFIG_DEFAULT();                 
+-    esp_wifi_init(&cfg);                                      
+-    esp_wifi_set_mode(WIFI_MODE_STA);              
+-    esp_wifi_start();                            
+-
+     WIFI_NUM = WIFI_Scan();
+     printf("WIFI:%d\r\n",WIFI_NUM);
+@@ -53,12 +39,11 @@
+ uint16_t WIFI_Scan(void)
+ {
+-    uint16_t ap_count = 0;
+-    esp_wifi_scan_start(NULL, true);
+-    ESP_ERROR_CHECK(esp_wifi_scan_get_ap_num(&ap_count));
+-    esp_wifi_scan_stop();
++    static eh_ap_t networks[64];
++    int network_count = eh_wifi_scan(networks, 64, 20000);
++    if (network_count < 0) return 0;
+     WiFi_Scan_Finish =1;
+     if(BLE_Scan_Finish == 1)
+         Scan_finish = 1;
+-    return ap_count;
++    return (uint16_t)network_count;
+ }
+
+--- a/examples/esp-idf/LCD_06_Music_Player/main/LVGL_UI/LVGL_Music.c
++++ b/examples/esp-idf/LCD_06_Music_Player/main/LVGL_UI/LVGL_Music.c
+@@ -70,3 +70,3 @@
+ 
+-lv_obj_t *Simulated_panel2[100];
++lv_obj_t *Simulated_panel2[105]; /* Five playback controls plus 100 SD tracks. */
+ size_t Simulated_panel2_Size;

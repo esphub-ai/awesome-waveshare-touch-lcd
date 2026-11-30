@@ -1,0 +1,79 @@
+--- a/examples/esp-idf/05_lvgl_camera/main/main.c
++++ b/examples/esp-idf/05_lvgl_camera/main/main.c
+@@ -1,3 +1,6 @@
++#include <assert.h>
+ #include <stdio.h>
++#include <string.h>
++#include "esp_heap_caps.h"
+ #include "esp_timer.h"
+ 
+@@ -13,5 +16,4 @@
+ #include "driver/gpio.h"
+ #include "driver/spi_master.h"
+-#include "driver/gpio.h"
+ #include "driver/ledc.h"
+ #include "driver/i2c.h"
+@@ -20,5 +22,4 @@
+ 
+ #include "lvgl.h"
+-#include "demos/lv_demos.h"
+ 
+ #include "esp_camera.h"
+@@ -410,5 +411,5 @@
+ void camera_init(void)
+ {
+-    camera_config_t config;
++    camera_config_t config = {0};
+     config.ledc_channel = LEDC_CHANNEL_0;
+     config.ledc_timer = LEDC_TIMER_1;
+@@ -452,30 +453,34 @@
+ static void camera_task(void *param)
+ {
++    const size_t frame_bytes = 480 * 320 * sizeof(uint16_t);
++    uint8_t *preview = heap_caps_malloc(frame_bytes, MALLOC_CAP_SPIRAM);
++    if (preview == NULL) {
++        ESP_LOGE(TAG, "Could not allocate camera preview buffer");
++        vTaskDelete(NULL);
++        return;
++    }
+ 
+-    camera_fb_t *pic;
+-    lv_img_dsc_t img_dsc;
+-    img_dsc.header.always_zero = 0;
+-    img_dsc.header.w = 480;
+-    img_dsc.header.h = 320;
+-    img_dsc.data_size = 320 * 480 * 2;
+-    img_dsc.header.cf = LV_IMG_CF_TRUE_COLOR;
+-    img_dsc.data = NULL;
+-    // lv_img_set_src(img_camera, &pic);
++    lv_img_dsc_t img_dsc = {
++        .header = { .w = 480, .h = 320, .cf = LV_IMG_CF_TRUE_COLOR },
++        .data_size = frame_bytes,
++        .data = preview,
++    };
+     while (1)
+     {
+-        pic = esp_camera_fb_get();
+-
+-        if (NULL != pic)
++        camera_fb_t *pic = esp_camera_fb_get();
++        if (pic != NULL)
+         {
+-            img_dsc.data = pic->buf;
+-            if (lvgl_lock(-1))
++            if (pic->width == img_dsc.header.w && pic->height == img_dsc.header.h &&
++                pic->format == PIXFORMAT_RGB565 && pic->len == frame_bytes && lvgl_lock(-1))
+             {
++                // LVGL renders asynchronously after the camera buffer is returned.
++                memcpy(preview, pic->buf, frame_bytes);
++                lv_img_cache_invalidate_src(&img_dsc);
+                 lv_img_set_src(img_camera, &img_dsc);
+                 lvgl_unlock();
+             }
++            esp_camera_fb_return(pic);
+         }
+-        esp_camera_fb_return(pic);
+         vTaskDelay(pdMS_TO_TICKS(1));
+     }
+-    vTaskDelete(NULL);
+ }

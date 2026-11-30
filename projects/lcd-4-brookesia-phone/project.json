@@ -1,0 +1,24 @@
+{
+  "id": "de1d91bb-29c7-495e-a205-93c621097231",
+  "name": "Waveshare Brookesia Phone for Touch LCD 4",
+  "description": "The native Waveshare ESP-Brookesia Phone demo for the ESP32-S3-Touch-LCD-4, with the original 480×480 launcher, calculator, drawing panel, sample apps and CAN/RS485 examples.",
+  "boards": [
+    "waveshare/esp32-s3-touch-lcd-4"
+  ],
+  "tags": [
+    "example"
+  ],
+  "upstream": "https://github.com/waveshareteam/ESP32-S3-Touch-LCD-4/tree/390aaba10e80f1ef08506cb8d7db5e41cea09273/examples/esp-idf/08_ESP32-S3-Touch-LCD-4-esp-brookesia",
+  "images": [
+    {
+      "file": "images/launcher.png",
+      "is_cover": true
+    },
+    {
+      "file": "images/calculator.png"
+    },
+    {
+      "file": "images/drawpanel.png"
+    }
+  ]
+}

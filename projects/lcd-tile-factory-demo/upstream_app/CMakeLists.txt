@@ -1,0 +1,17 @@
+set(sources)
+set(include_dirs)
+if(NOT CMAKE_BUILD_EARLY_EXPANSION)
+    if(CONFIG_LV_USE_LIBJPEG_TURBO OR CONFIG_LV_USE_LIBPNG OR CONFIG_LV_USE_LZ4)
+        message(FATAL_ERROR "Keep LVGL 9 decoder compatibility flags disabled when building LVGL 8.4.")
+    endif()
+    set(entry "${WAVESHARE_FACTORY_SOURCE}/main/main.c")
+    list(APPEND sources "${entry}")
+    list(APPEND include_dirs "${WAVESHARE_FACTORY_SOURCE}/main")
+    if(EXISTS "${WAVESHARE_FACTORY_SOURCE}/main/lv_fs_port.c")
+        list(APPEND sources "${WAVESHARE_FACTORY_SOURCE}/main/lv_fs_port.c")
+    endif()
+    set_source_files_properties("${entry}" PROPERTIES COMPILE_DEFINITIONS "app_main=waveshare_factory_main")
+endif()
+
+idf_component_register(SRCS ${sources} PRIV_INCLUDE_DIRS ${include_dirs}
+    PRIV_REQUIRES lvgl_ui esp_bsp espressif__button espressif__esp_lvgl_port nvs_flash)

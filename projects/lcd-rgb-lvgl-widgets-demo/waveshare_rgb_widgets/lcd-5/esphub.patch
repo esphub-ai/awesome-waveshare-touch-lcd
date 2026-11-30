@@ -1,0 +1,12 @@
+--- a/examples/ESP-IDF/09_lvgl_v9_demo/components/waveshare_rgb_lcd_port.h
++++ b/examples/ESP-IDF/09_lvgl_v9_demo/components/waveshare_rgb_lcd_port.h
+@@ -13,7 +13,9 @@
+ extern "C" {
+ #endif
+
++#ifndef EXAMPLE_USE_1024_600_LCD
+ #define EXAMPLE_USE_1024_600_LCD    0
++#endif
+ #define EXAMPLE_USE_TOUCH           1
+
+ #if EXAMPLE_USE_1024_600_LCD

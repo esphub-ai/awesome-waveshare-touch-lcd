@@ -1,0 +1,12 @@
+{
+  "id": "a79c2da9-01ae-433b-9706-c15d42e19397",
+  "name": "ESP32-S3-Touch-LCD-1.28 Hello Display",
+  "description": "Draw three color bands and \u201cEspHub\u201d on the 240 \u00d7 240 GC9A01 display.",
+  "boards": [
+    "waveshare/esp32-s3-touch-lcd-1-28"
+  ],
+  "tags": [
+    "example"
+  ],
+  "upstream": "https://files.waveshare.com/wiki/ESP32-S3-Touch-LCD-1.28/ESP32-S3-Touch-LCD-1.28-Demo.zip"
+}

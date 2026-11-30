@@ -1,0 +1,12 @@
+{
+  "id": "7e74b2f0-cb9d-4fc2-9801-754ab757b4d1",
+  "name": "ESP32-C6-Touch-LCD-1.47 Chip Info",
+  "description": "Print the chip revision, physical flash size, and radio features on the serial console.",
+  "boards": [
+    "waveshare/esp32-c6-touch-lcd-1-47"
+  ],
+  "tags": [
+    "example"
+  ],
+  "upstream": "https://github.com/espressif/esp-idf/blob/f5c3654a1c2d2a01f7f67def7a0dc48e691f63c0/examples/get-started/hello_world/main/hello_world_main.c"
+}

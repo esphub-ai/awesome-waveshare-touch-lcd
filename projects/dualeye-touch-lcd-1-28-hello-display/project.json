@@ -1,0 +1,12 @@
+{
+  "id": "3047996b-6015-4ddb-9bd7-2095b25ad92f",
+  "name": "ESP32-S3-DualEye-Touch-LCD-1.28 Hello Display",
+  "description": "Draw color bands and \u201cEspHub\u201d on the first round display of the pair.",
+  "boards": [
+    "waveshare/esp32-s3-dualeye-touch-lcd-1-28"
+  ],
+  "tags": [
+    "example"
+  ],
+  "upstream": "https://github.com/waveshareteam/ESP32-S3-DualEye-Touch-LCD-1.28/blob/c0eebfcbf7abebdaecfbed360a7e7c696df49440/examples/arduino/examples/Touch_01_LCD_Driver/01_LCD_Driver.ino"
+}

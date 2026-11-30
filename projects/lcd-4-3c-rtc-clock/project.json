@@ -1,0 +1,12 @@
+{
+  "id": "a157d710-8f31-4291-b61b-026292b19ac3",
+  "name": "ESP32-S3-Touch-LCD-4.3C RTC Clock",
+  "description": "Read the onboard PCF85063 clock on SDA GPIO8 and SCL GPIO9. Log its hours, minutes and seconds without setting the clock.",
+  "boards": [
+    "waveshare/esp32-s3-touch-lcd-4-3c"
+  ],
+  "tags": [
+    "example"
+  ],
+  "upstream": "https://github.com/waveshareteam/ESP32-S3-Touch-LCD-4.3C/blob/d3ad4603483d41fe08b2227ba57ebb3cb6b1e027/examples/arduino/02_rtc/02_rtc.ino"
+}

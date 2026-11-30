@@ -1,0 +1,12 @@
+{
+  "id": "6f3e0a72-6fbe-42b8-b084-052d7371be02",
+  "name": "ESP32-S3-Touch-LCD-2.1 Display Color Bars",
+  "description": "Show full-screen test bars using the panel timing, power and backlight settings for this board.",
+  "boards": [
+    "waveshare/esp32-s3-touch-lcd-2-1"
+  ],
+  "tags": [
+    "example"
+  ],
+  "upstream": "https://files.waveshare.com/wiki/ESP32-S3-Touch-LCD-2.1/ESP32-S3-Touch-LCD-2.1-Demo.zip"
+}

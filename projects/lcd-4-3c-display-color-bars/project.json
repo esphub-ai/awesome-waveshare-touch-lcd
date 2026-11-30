@@ -1,0 +1,12 @@
+{
+  "id": "3b557232-67bb-442d-85c0-462686332422",
+  "name": "ESP32-S3-Touch-LCD-4.3C Display Color Bars",
+  "description": "Draw full-screen color bars on the 800 \u00d7 480 parallel RGB panel.",
+  "boards": [
+    "waveshare/esp32-s3-touch-lcd-4-3c"
+  ],
+  "tags": [
+    "example"
+  ],
+  "upstream": "https://github.com/waveshareteam/ESP32-S3-Touch-LCD-4.3C/blob/d3ad4603483d41fe08b2227ba57ebb3cb6b1e027/examples/arduino/03_lcd/03_lcd.ino"
+}

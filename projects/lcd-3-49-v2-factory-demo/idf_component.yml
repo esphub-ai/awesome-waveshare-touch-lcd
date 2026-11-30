@@ -3,4 +3,4 @@ dependencies:
     path: "${EH_PROJECT_DIR}/waveshare_349_v2_factory"
   espressif/esp_lcd_axs15231b: "^1.0.1"
   espressif/esp_io_expander_tca9554: "^2.0.1"
-  espressif/esp_codec_dev: "^1.3.0"
+  espressif/esp_codec_dev: "==1.3.6"

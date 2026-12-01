@@ -1,7 +1,7 @@
 {
   "id": "51661889-7144-43f3-9fa6-35bc52c21c75",
   "name": "Waveshare 1.46 / 1.85 / 1.85C Factory Test",
-  "description": "Official Waveshare factory diagnostics and MP3 player with a touchscreen status panel, SD-card playback, and local ESP-SR voice commands.",
+  "description": "EspHub port of waveshareteam/ESP32-S3-Touch-LCD-1.46 (commit 119d787e) for Waveshare ESP32-S3-Touch-LCD-1.46, Waveshare ESP32-S3-Touch-LCD-1.85, and Waveshare ESP32-S3-Touch-LCD-1.85C. Official Waveshare factory diagnostics and MP3 player with a touchscreen status panel, SD-card playback, and local ESP-SR voice commands.",
   "boards": [
     "waveshare/esp32-s3-touch-lcd-1-46",
     "waveshare/esp32-s3-touch-lcd-1-85",

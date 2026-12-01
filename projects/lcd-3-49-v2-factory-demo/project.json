@@ -1,7 +1,7 @@
 {
   "id": "d7a5171b-a1e2-4083-b451-aac9f46ac8c1",
   "name": "ESP32-S3-Touch-LCD-3.49 Factory Demo (v2)",
-  "description": "Official Waveshare ESP32-S3-Touch-LCD-3.49 (V2 PCB) factory hardware test demo with 172x640 AXS15231B LVGL UI, RGB display check, backlight brightness slider, touch canvas test, PCF85063 RTC clock, QMI8658 6-axis IMU, battery voltage monitor, MicroSD card read/write test, Wi-Fi and BLE scanner, and ES8311/ES7210 microphone record & speaker playback.",
+  "description": "EspHub port of waveshareteam/ESP32-S3-Touch-LCD-3.49-V2 (commit 1c157e6e) for Waveshare ESP32-S3-Touch-LCD-3.49. Official Waveshare ESP32-S3-Touch-LCD-3.49 (V2 PCB) factory hardware test demo with 172x640 AXS15231B LVGL UI, RGB display check, backlight brightness slider, touch canvas test, PCF85063 RTC clock, QMI8658 6-axis IMU, battery voltage monitor, MicroSD card read/write test, Wi-Fi and BLE scanner, and ES8311/ES7210 microphone record & speaker playback.",
   "boards": [
     "waveshare/esp32-s3-touch-lcd-3-49"
   ],

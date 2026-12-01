@@ -1,7 +1,7 @@
 {
   "id": "6021ee2b-0463-4257-817d-b1361a1983f1",
   "name": "ESP32-S3-Touch-LCD-4.3B Display Color Bars",
-  "description": "Show full-screen test bars using the panel timing, power and backlight settings for this board.",
+  "description": "EspHub adaptation for Waveshare ESP32-S3-Touch-LCD-4.3B based on Waveshare’s ESP32-S3-Touch-LCD-4.3B-BOX-Demo.zip demo package. Show full-screen test bars using the panel timing, power and backlight settings for this board.",
   "boards": [
     "waveshare/esp32-s3-touch-lcd-4-3b"
   ],

@@ -1,7 +1,7 @@
 {
   "id": "eb2766af-5409-492b-9462-f46f7a78eefb",
   "name": "Waveshare 3.5 / 3.5B Factory Demo",
-  "description": "Official Waveshare multi-app factory firmware with its original Brookesia launcher, touch drawing, camera, music, sensor tools, and Xiaozhi AI chat.",
+  "description": "EspHub port of waveshareteam/ESP32-S3-Touch-LCD-3.5 (commit c7dc9f78) for Waveshare ESP32-S3-Touch-LCD-3.5 and Waveshare ESP32-S3-Touch-LCD-3.5B. Official Waveshare multi-app factory firmware with its original Brookesia launcher, touch drawing, camera, music, sensor tools, and Xiaozhi AI chat.",
   "boards": [
     "waveshare/esp32-s3-touch-lcd-3-5",
     "waveshare/esp32-s3-touch-lcd-3-5b"

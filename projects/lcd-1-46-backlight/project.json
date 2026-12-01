@@ -1,7 +1,7 @@
 {
   "id": "02ac760e-e90d-4c4b-bcd5-cda596950b9b",
   "name": "ESP32-S3-Touch-LCD-1.46 Series Backlight",
-  "description": "Pulse the LCD backlight on GPIO5. The rhythm identifies the running factory app.",
+  "description": "EspHub adaptation for Waveshare ESP32-S3-Touch-LCD-1.46 and Waveshare ESP32-S3-Touch-LCD-1.85C based on waveshareteam/ESP32-S3-Touch-LCD-1.46 (commit f0a36bd9). Pulse the LCD backlight on GPIO5. The rhythm identifies the running factory app.",
   "boards": [
     "waveshare/esp32-s3-touch-lcd-1-46",
     "waveshare/esp32-s3-touch-lcd-1-85c"

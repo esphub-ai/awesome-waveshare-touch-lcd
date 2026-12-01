@@ -1,7 +1,7 @@
 {
   "id": "4fd1054c-a16f-4bfe-961e-8715350cc9e0",
   "name": "Waveshare Touch LCD 2.8 Diagnostics and Music",
-  "description": "Official Waveshare ESP-IDF Test with onboard diagnostics and an SD card MP3 player.",
+  "description": "EspHub adaptation for Waveshare ESP32-S3-Touch-LCD-2.8 based on Waveshare’s ESP32-S3-Touch-LCD-2.8-Demo.zip demo package. Official Waveshare ESP-IDF Test with onboard diagnostics and an SD card MP3 player.",
   "boards": [
     "waveshare/esp32-s3-touch-lcd-2-8"
   ],

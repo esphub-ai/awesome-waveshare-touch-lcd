@@ -1,7 +1,7 @@
 {
   "id": "81d95cf7-85d4-4657-936a-0beb4517dfd5",
   "name": "ESP32-S3-Touch-LCD-2.8 Hello Display",
-  "description": "Draw three color bands and \u201cEspHub\u201d on the 240 \u00d7 320 ST7789 display.",
+  "description": "EspHub adaptation for Waveshare ESP32-S3-Touch-LCD-2.8 based on Waveshare’s ESP32-S3-Touch-LCD-2.8-Demo.zip demo package. Draw three color bands and “EspHub” on the 240 × 320 ST7789 display.",
   "boards": [
     "waveshare/esp32-s3-touch-lcd-2-8"
   ],

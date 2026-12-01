@@ -1,7 +1,7 @@
 {
   "id": "b68f8d1a-d32a-4942-9a1d-6baa2825e45e",
   "name": "Waveshare 1.85B Factory Demo",
-  "description": "Official round-display Waveshare factory firmware with a 17-app Brookesia launcher, AI Chats, video, music, photos, watch, badge, games and hardware tests.",
+  "description": "EspHub port of waveshareteam/ESP32-S3-Touch-LCD-1.85B (commit 5a98b8da) for Waveshare ESP32-S3-Touch-LCD-1.85B. Official round-display Waveshare factory firmware with a 17-app Brookesia launcher, AI Chats, video, music, photos, watch, badge, games and hardware tests.",
   "boards": [
     "waveshare/esp32-s3-touch-lcd-1-85b"
   ],

@@ -252,7 +252,7 @@ static void weather_net_task(void *arg)
                     if (!s_state->has_weather) {
                         s_state->net_state = WEATHER_NET_FETCHING;
                         snprintf(s_state->status_msg, sizeof(s_state->status_msg),
-                                 "Fetching weather: %s...", work.city);
+                                 "Fetching weather: %.24s...", work.city);
                     }
                     *s_dirty = true;
                     xSemaphoreGive(s_mtx);

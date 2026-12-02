@@ -3,9 +3,9 @@
 #include <math.h>
 
 #define ORIENT_EMA_ALPHA        0.22f
-#define ORIENT_FLAT_Z_THRESH    0.80f
-#define ORIENT_AXIS_ENTER_G     0.58f
-#define ORIENT_AXIS_MARGIN_G    0.18f
+#define ORIENT_FLAT_Z_THRESH    0.88f
+#define ORIENT_AXIS_ENTER_G     0.42f
+#define ORIENT_AXIS_MARGIN_G    0.16f
 #define ORIENT_HOLD_MS          400u
 
 void weather_orient_init(weather_orient_t *ctx, weather_rotation_t initial)
@@ -46,11 +46,11 @@ bool weather_orient_update(weather_orient_t *ctx, float ax, float ay, float az, 
     weather_rotation_t candidate = ctx->current;
 
     if (abs_x >= ORIENT_AXIS_ENTER_G && (abs_x - abs_y) >= ORIENT_AXIS_MARGIN_G) {
-        /* Gravity along the short display axis -> landscape (640x172) */
-        candidate = (ctx->fx >= 0.0f) ? WEATHER_ROT_90 : WEATHER_ROT_270;
+        /* QMI8658 X axis runs along the 640px display axis -> portrait (172x640) */
+        candidate = (ctx->fx >= 0.0f) ? WEATHER_ROT_0 : WEATHER_ROT_180;
     } else if (abs_y >= ORIENT_AXIS_ENTER_G && (abs_y - abs_x) >= ORIENT_AXIS_MARGIN_G) {
-        /* Gravity along the long display axis -> portrait (172x640) */
-        candidate = (ctx->fy >= 0.0f) ? WEATHER_ROT_0 : WEATHER_ROT_180;
+        /* QMI8658 Y axis runs along the 172px display axis -> landscape (640x172) */
+        candidate = (ctx->fy >= 0.0f) ? WEATHER_ROT_270 : WEATHER_ROT_90;
     } else {
         ctx->pending = ctx->current;
         ctx->pending_ms = 0;

@@ -1,0 +1,5 @@
+dependencies:
+  weather_app:
+    path: "${EH_PROJECT_DIR}/weather_app"
+  espressif/esp_lcd_axs15231b: "^1.0.1"
+  espressif/esp_io_expander_tca9554: "^2.0.1"

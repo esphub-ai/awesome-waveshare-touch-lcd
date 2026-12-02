@@ -104,7 +104,7 @@ test("repository passes full manifest and entrypoint validation", async () => {
     }
     assert.equal(p.repo_path, `projects/${p.slug}`);
   }
-  assert.equal(totalTargets, 49);
+  assert.equal(totalTargets, 50);
 });
 
 test("parseDataSubtype accepts named and numeric data subtypes", () => {
@@ -205,7 +205,7 @@ test("planBuilds handles initial push, code edits, metadata-only edits, shared i
   const initial = planBuilds({ allProjects: all, changedFiles: null, sha });
   assert.equal(initial.version, "a".repeat(12));
   assert.equal(initial.buildProjects.length, all.length);
-  assert.equal(initial.buildTargets.length, 49);
+  assert.equal(initial.buildTargets.length, 50);
   assert.equal(initial.publish, true);
 
   const singleEdit = planBuilds({
@@ -248,7 +248,7 @@ test("planBuilds handles initial push, code edits, metadata-only edits, shared i
     eventName: "pull_request",
     sha,
   });
-  assert.equal(sharedEdit.buildTargets.length, 49);
+  assert.equal(sharedEdit.buildTargets.length, 50);
 
   const boardFiltered = planBuilds({
     allProjects: all,
@@ -270,7 +270,7 @@ test("planBuilds handles initial push, code edits, metadata-only edits, shared i
     sha,
   });
   assert.equal(tagged.version, "1.2.3");
-  assert.equal(tagged.buildTargets.length, 49);
+  assert.equal(tagged.buildTargets.length, 50);
   assert.equal(tagged.publish, true);
 });
 

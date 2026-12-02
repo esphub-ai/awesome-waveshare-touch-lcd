@@ -35,7 +35,7 @@ EspHub projects and firmware examples for Waveshare ESP32 Touch LCD series.
 - `waveshare/esp32-s3-touch-lcd-7b`
 - `waveshare/esp32-s3-touch-lcd-7c-box`
 
-## Projects (31)
+## Projects (32)
 
 | Slug | Name | Boards |
 | --- | --- | --- |

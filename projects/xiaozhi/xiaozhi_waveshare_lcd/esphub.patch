@@ -1,0 +1,112 @@
+diff --git a/main/audio/engines/afe_audio_engine.cc b/main/audio/engines/afe_audio_engine.cc
+index e245876..f6655d8 100644
+--- a/main/audio/engines/afe_audio_engine.cc
++++ b/main/audio/engines/afe_audio_engine.cc
+@@ -63,12 +63,14 @@ bool AfeAudioEngine::Initialize(AudioCodec* codec, int frame_duration_ms,
+     frame_samples_ = frame_duration_ms * 16000 / 1000;
+     output_buffer_.reserve(frame_samples_);
+ 
++#if CONFIG_USE_AUDIO_PROCESSOR || CONFIG_USE_AFE_WAKE_WORD || CONFIG_USE_CUSTOM_WAKE_WORD
+     if (models_list == nullptr) {
+         models_ = esp_srmodel_init("model");
+         owns_models_ = models_ != nullptr;
+     } else {
+         models_ = models_list;
+     }
++#endif
+ 
+     char* wakenet_model_name = nullptr;
+     char* multinet_model_name = nullptr;
+diff --git a/main/main.cc b/main/main.cc
+index f7e8bc3..530f5f5 100755
+--- a/main/main.cc
++++ b/main/main.cc
+@@ -7,22 +7,45 @@
+ #include <freertos/FreeRTOS.h>
+ #include <freertos/task.h>
+ 
++#include <cstring>
++#include <eh_agent.h>
++#include <ssid_manager.h>
++
+ #include "application.h"
+ 
+ #define TAG "main"
+ 
+ extern "C" void app_main(void)
+ {
+-    // Initialize NVS flash for WiFi configuration
+-    esp_err_t ret = nvs_flash_init();
+-    if (ret == ESP_ERR_NVS_NO_FREE_PAGES || ret == ESP_ERR_NVS_NEW_VERSION_FOUND) {
+-        ESP_LOGW(TAG, "Erasing NVS flash to fix corruption");
+-        ESP_ERROR_CHECK(nvs_flash_erase());
+-        ret = nvs_flash_init();
++    // EspHub already initialized NVS and the default event loop.
++    esp_err_t err = esp_event_loop_create_default();
++    if (err != ESP_OK && err != ESP_ERR_INVALID_STATE) {
++        ESP_ERROR_CHECK(err);
+     }
+-    ESP_ERROR_CHECK(ret);
+ 
+     // Initialize and run the application
++    // Import Wi-Fi networks saved by EspHub into XiaoZhi's SsidManager (MRU last so it lands at index 0).
++    eh_wifi_config_t nets[EH_WIFI_MAX];
++    int n = eh_wifi_list(nets, EH_WIFI_MAX);
++    int count = n < EH_WIFI_MAX ? n : EH_WIFI_MAX;
++    auto& ssid_manager = SsidManager::GetInstance();
++    for (int i = count - 1; i >= 0; i--) {
++        if (nets[i].ssid[0] == '\0') {
++            continue;
++        }
++        bool exists = false;
++        for (const auto& item : ssid_manager.GetSsidList()) {
++            if (item.ssid == nets[i].ssid && item.password == nets[i].password) {
++                exists = true;
++                break;
++            }
++        }
++        if (!exists) {
++            ssid_manager.AddSsid(nets[i].ssid, nets[i].password);
++        }
++    }
++    memset(nets, 0, sizeof(nets));
++
+     auto& app = Application::GetInstance();
+     app.Initialize();
+     app.Run();  // This function runs the main event loop and never returns
+diff --git a/main/ota.cc b/main/ota.cc
+index 2b4bf18..26dfee0 100644
+--- a/main/ota.cc
++++ b/main/ota.cc
+@@ -289,20 +289,8 @@ NetworkResult<> Ota::CheckVersion() {
+             firmware_url_ = url->valuestring;
+         }
+ 
+-        if (cJSON_IsString(version) && cJSON_IsString(url)) {
+-            // Check if the version is newer, for example, 0.1.0 is newer than 0.0.1
+-            has_new_version_ = IsNewVersionAvailable(current_version_, firmware_version_);
+-            if (has_new_version_) {
+-                ESP_LOGI(TAG, "New version available: %s", firmware_version_.c_str());
+-            } else {
+-                ESP_LOGI(TAG, "Current is the latest version");
+-            }
+-            // If the force flag is set to 1, the given version is forced to be installed
+-            cJSON *force = cJSON_GetObjectItem(firmware, "force");
+-            if (cJSON_IsNumber(force) && force->valueint == 1) {
+-                has_new_version_ = true;
+-            }
+-        }
++        // Firmware updates are delivered by EspHub so upstream OTA does not overwrite launcher_a.
++        has_new_version_ = false;
+     } else {
+         ESP_LOGW(TAG, "No firmware section found!");
+     }
+@@ -332,6 +320,8 @@ void Ota::MarkCurrentVersionValid() {
+ }
+ 
+ bool Ota::Upgrade(const std::string& firmware_url, std::function<void(int progress, size_t speed)> callback) {
++    ESP_LOGW(TAG, "Skipping upstream OTA (%s); firmware upgrades are managed by EspHub", firmware_url.c_str());
++    return false;
+     ESP_LOGI(TAG, "Upgrading firmware from %s", firmware_url.c_str());
+     esp_ota_handle_t update_handle = 0;
+     auto update_partition = esp_ota_get_next_update_partition(NULL);

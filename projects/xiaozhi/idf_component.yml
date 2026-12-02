@@ -1,0 +1,3 @@
+dependencies:
+  xiaozhi_waveshare_lcd:
+    path: "${EH_PROJECT_DIR}/xiaozhi_waveshare_lcd"

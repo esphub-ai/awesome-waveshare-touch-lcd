@@ -1,0 +1,26 @@
+{
+  "id": "a75642a4-3cf4-4cd9-aace-cf740ed79418",
+  "name": "Xiaozhi AI Voice Assistant for Touch LCD",
+  "description": "EspHub port of 78/xiaozhi-esp32 (commit 9f0dafb2) for Waveshare ESP32-S3-Touch-LCD-3.49 (V2 PCB). Run the Xiaozhi AI voice assistant on the 172x640 QSPI AXS15231B touch display with ES8311/ES7210 full-duplex audio, device-side AEC, on-device WakeNet9 wake word, TCA9554 power and backlight control, and WebSocket/MQTT voice streaming. Requires binding the device to a Xiaozhi server account (xiaozhi.me).",
+  "boards": [
+    "waveshare/esp32-s3-touch-lcd-3-49"
+  ],
+  "upstream": "https://github.com/78/xiaozhi-esp32/tree/9f0dafb2b802bcefcda95ade15c1da41d1f91e27/main/boards/waveshare/esp32-s3-touch-lcd-3.49-v2",
+  "tags": [],
+  "author_id": "esphub",
+  "images": [
+    {
+      "file": "images/cover.png",
+      "is_cover": true
+    },
+    {
+      "file": "images/listening.png"
+    },
+    {
+      "file": "images/standby.png"
+    },
+    {
+      "file": "images/button-audio-sim.png"
+    }
+  ]
+}

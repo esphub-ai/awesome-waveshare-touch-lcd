@@ -88,6 +88,7 @@ test("repository passes full manifest and entrypoint validation", async () => {
     "lcd-rgb-diagnostics",
     "lcd-rgb-lvgl-widgets-demo",
     "lcd-tile-factory-demo",
+    "xiaozhi",
   ];
   assert.equal(projects.length, expectedSlugs.length);
   const slugs = projects.map((p) => p.slug);

@@ -70,6 +70,7 @@ EspHub projects and firmware examples for Waveshare ESP32 Touch LCD series.
 | `lcd-3-49-v2-factory-demo` | [ESP32-S3-Touch-LCD-3.49 Factory Demo (v2)](https://esphub.ai/projects/d7a5171b-a1e2-4083-b451-aac9f46ac8c1) | `waveshare/esp32-s3-touch-lcd-3-49` |
 | `lcd-3-49-weather` | [ESP32-S3-Touch-LCD-3.49 Weather](https://esphub.ai/projects/3eb43160-64a6-4773-bc76-29b838df60b6) | `waveshare/esp32-s3-touch-lcd-3-49` |
 | `c6-touch-lcd-1-47-chip-info` | ESP32-C6-Touch-LCD-1.47 Chip Info | `waveshare/esp32-c6-touch-lcd-1-47` |
+| `xiaozhi` | [Xiaozhi AI Voice Assistant for Touch LCD](https://esphub.ai/projects/a75642a4-3cf4-4cd9-aace-cf740ed79418) | `waveshare/esp32-s3-touch-lcd-3-49` |
 
 ## Return to EspHub Bootloader
 

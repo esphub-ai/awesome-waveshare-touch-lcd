@@ -1,4 +1,4 @@
-# Build upstream 78/xiaozhi-esp32 (Waveshare ESP32-S3-Touch-LCD-3.49 V2) from immutable source.
+# Build upstream 78/xiaozhi-esp32 for Waveshare ESP32-S3 Touch LCD boards from immutable source.
 if(NOT CMAKE_BUILD_EARLY_EXPANSION)
     include(FetchContent)
     FetchContent_Declare(xiaozhi_src
@@ -10,16 +10,66 @@ if(NOT CMAKE_BUILD_EARLY_EXPANSION)
         FetchContent_Populate(xiaozhi_src)
     endif()
 
+    set(_eh_board_id "$ENV{EH_BOARD_ID}")
+    if(NOT _eh_board_id AND DEFINED EH_BOARD_ID)
+        set(_eh_board_id "${EH_BOARD_ID}")
+    endif()
+
+    set(BOARD_USES_CAMERA OFF)
+    set(BOARD_EXTRA_DEFS "")
+    set(TEXT_FONT_BPP 4)
+    set(DEFAULT_EMOJI_COLLECTION noto-color-emoji_64)
+
+    if(_eh_board_id STREQUAL "waveshare/esp32-s3-touch-lcd-3-49")
+        set(BOARD_TYPE "esp32-s3-touch-lcd-3.49-v2")
+        set(TEXT_FONT_SIZE 30)
+    elseif(_eh_board_id STREQUAL "waveshare/esp32-s3-touch-lcd-3-5")
+        set(BOARD_TYPE "esp32-s3-touch-lcd-3.5")
+        set(TEXT_FONT_SIZE 20)
+        set(BOARD_USES_CAMERA ON)
+    elseif(_eh_board_id STREQUAL "waveshare/esp32-s3-touch-lcd-3-5b")
+        set(BOARD_TYPE "esp32-s3-touch-lcd-3.5b")
+        set(TEXT_FONT_SIZE 16)
+        set(DEFAULT_EMOJI_COLLECTION noto-color-emoji_32)
+        set(BOARD_USES_CAMERA ON)
+    elseif(_eh_board_id STREQUAL "waveshare/esp32-s3-touch-lcd-1-85")
+        set(BOARD_TYPE "esp32-s3-touch-lcd-1.85")
+        set(TEXT_FONT_SIZE 16)
+    elseif(_eh_board_id STREQUAL "waveshare/esp32-s3-touch-lcd-1-85b")
+        set(BOARD_TYPE "esp32-s3-touch-lcd-1.85b")
+        set(TEXT_FONT_SIZE 16)
+    elseif(_eh_board_id STREQUAL "waveshare/esp32-s3-touch-lcd-1-85c")
+        set(BOARD_TYPE "esp32-s3-touch-lcd-1.85c")
+        set(TEXT_FONT_SIZE 16)
+        set(BOARD_EXTRA_DEFS "CONFIG_VERSION_2_0=1")
+    elseif(_eh_board_id STREQUAL "waveshare/esp32-s3-touch-lcd-1-46")
+        set(BOARD_TYPE "esp32-s3-touch-lcd-1.46")
+        set(TEXT_FONT_SIZE 16)
+    elseif(_eh_board_id STREQUAL "waveshare/esp32-s3-touch-lcd-1-54")
+        set(BOARD_TYPE "esp32-s3-touch-lcd-1.54")
+        set(TEXT_FONT_SIZE 20)
+    elseif(_eh_board_id STREQUAL "waveshare/esp32-s3-touch-lcd-1-83")
+        set(BOARD_TYPE "esp32-s3-touch-lcd-1.83")
+        set(TEXT_FONT_SIZE 16)
+    elseif(_eh_board_id STREQUAL "waveshare/esp32-s3-touch-lcd-4-3c")
+        set(BOARD_TYPE "esp32-s3-touch-lcd-4.3c")
+        set(TEXT_FONT_SIZE 30)
+    elseif(_eh_board_id STREQUAL "waveshare/esp32-s3-touch-lcd-4b")
+        set(BOARD_TYPE "esp32-s3-touch-lcd-4b")
+        set(TEXT_FONT_SIZE 30)
+    elseif(_eh_board_id STREQUAL "waveshare/esp32-s3-touch-lcd-7c-box")
+        set(BOARD_TYPE "esp32-s3-touch-lcd-7c")
+        set(TEXT_FONT_SIZE 30)
+    else()
+        message(FATAL_ERROR "Unsupported Waveshare Xiaozhi board: ${_eh_board_id}")
+    endif()
+
     set(demo "${xiaozhi_src_SOURCE_DIR}/main")
-    set(BOARD_TYPE "esp32-s3-touch-lcd-3.49-v2")
     set(BOARD_DIR "waveshare/${BOARD_TYPE}")
     set(BOARD_NAME "${BOARD_TYPE}")
     set(BOARD_MANUFACTURER "waveshare")
-    set(BUILTIN_TEXT_FONT font_noto_sans_basic_30_4)
-    set(BUILTIN_ICON_FONT font_material_symbols_30_4)
-    set(DEFAULT_EMOJI_COLLECTION noto-color-emoji_64)
-    set(TEXT_FONT_SIZE 30)
-    set(TEXT_FONT_BPP 4)
+    set(BUILTIN_TEXT_FONT "font_noto_sans_basic_${TEXT_FONT_SIZE}_${TEXT_FONT_BPP}")
+    set(BUILTIN_ICON_FONT "font_material_symbols_${TEXT_FONT_SIZE}_${TEXT_FONT_BPP}")
 
     if(CONFIG_LANGUAGE_ZH_TW)
         set(LANG_DIR "zh-TW")
@@ -71,6 +121,7 @@ if(NOT CMAKE_BUILD_EARLY_EXPANSION)
         "${demo}/audio/demuxer/ogg_demuxer.cc"
         "${demo}/audio/codecs/no_audio_codec.cc"
         "${demo}/audio/codecs/box_audio_codec.cc"
+        "${demo}/audio/codecs/es8311_audio_codec.cc"
         "${demo}/audio/codecs/dummy_audio_codec.cc"
         "${demo}/audio/engines/afe_audio_engine.cc"
         "${demo}/audio/wake_words/custom_wake_word.cc"
@@ -109,12 +160,16 @@ if(NOT CMAKE_BUILD_EARLY_EXPANSION)
         "${demo}/boards/common/backlight.cc"
         "${demo}/boards/common/button.cc"
         "${demo}/boards/common/i2c_device.cc"
+        "${demo}/boards/common/axp2101.cc"
         "${demo}/boards/common/power_save_timer.cc"
         "${demo}/boards/common/press_to_talk_mcp_tool.cc"
         "${demo}/boards/common/sleep_timer.cc"
         "${demo}/boards/common/system_reset.cc"
         ${board_sources}
     )
+    if(BOARD_USES_CAMERA)
+        list(APPEND sources "${demo}/boards/common/esp_video.cc")
+    endif()
 
     set_source_files_properties("${demo}/main.cc" PROPERTIES COMPILE_DEFINITIONS "app_main=xiaozhi_main")
     set(includes
@@ -150,6 +205,9 @@ if(NOT CMAKE_BUILD_EARLY_EXPANSION)
         PRIVATE BOARD_MANUFACTURER=\"${BOARD_MANUFACTURER}\"
         PRIVATE BUILTIN_TEXT_FONT=${BUILTIN_TEXT_FONT} BUILTIN_ICON_FONT=${BUILTIN_ICON_FONT}
         PRIVATE TEXT_FONT_SIZE=${TEXT_FONT_SIZE} TEXT_FONT_BPP=${TEXT_FONT_BPP})
+    if(BOARD_EXTRA_DEFS)
+        target_compile_definitions(${COMPONENT_LIB} PRIVATE ${BOARD_EXTRA_DEFS})
+    endif()
 
     idf_component_get_property(lvgl_lib lvgl__lvgl COMPONENT_LIB)
     if(lvgl_lib)

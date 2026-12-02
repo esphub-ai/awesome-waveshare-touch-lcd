@@ -9,7 +9,18 @@ dependencies:
   espressif/button: ~4.2.1
   espressif/led_strip: ~3.0.3
   espressif/esp_lcd_axs15231b: ^2.1.0
+  espressif/esp_lcd_st77916: ^2.0.2
+  espressif/esp_lcd_spd2010: ^2.0.0~1
+  espressif/esp_lcd_st7701: ^2.0.2~2
+  espressif/esp_lcd_panel_io_additions: ^1.0.1~1
+  espressif/esp_lcd_touch_ft5x06: ^1.1.1
+  espressif/esp_lcd_touch_cst816s: ^1.1.2
+  espressif/esp_lcd_touch_gt911: ^1.2.1
   espressif/esp_io_expander_tca9554: ~2.0.3
+  waveshare/custom_io_expander_ch32v003: ^2.0.0
+  espressif/i2c_bus: ^1.5
+  espressif/bq27220: '*'
+  espressif/esp_video: ^2.4.1
   espressif/esp_image_effects: ^1.1.0
   espressif/esp_new_jpeg: ^1.0.2
   espressif/esp_mmap_assets: ^1.4.0

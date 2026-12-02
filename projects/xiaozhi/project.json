@@ -1,7 +1,7 @@
 {
   "id": "a75642a4-3cf4-4cd9-aace-cf740ed79418",
-  "name": "Xiaozhi AI Voice Assistant for Touch LCD",
-  "description": "EspHub port of 78/xiaozhi-esp32 (commit 9f0dafb2) for Waveshare ESP32-S3 Touch LCD boards (1.46, 1.54, 1.83, 1.85, 1.85B, 1.85C, 3.49 V2, 3.5, 3.5B, 4.3C, 4B, and 7C-BOX). Run the Xiaozhi AI voice assistant across QSPI, SPI, and RGB touch displays with on-device WakeNet9 wake word, full-duplex ES8311/ES8389/ES7210 or simplex I2S audio, device-side AEC on reference-capable boards, DVP camera and WeChat message style on 3.5/3.5B, and WebSocket/MQTT voice streaming. Requires binding the device to a Xiaozhi server account (xiaozhi.me).",
+  "name": "Xiaozhi AI Voice Assistant",
+  "description": "EspHub port of 78/xiaozhi-esp32 (commit 9f0dafb2) for ESP32-S3 boards across Waveshare (Touch LCD, AMOLED, ePaper, RLCD, Audio Board, RGB Matrix), M5Stack (Atom, Cardputer-Adv, Chain Captain, CoreS3, StackChan, StickS3, StopWatch), Espressif (BOX-3, BOX-Lite, Korvo-2), and Seeed Studio (SenseCAP Watcher). Run the Xiaozhi AI voice assistant with on-device WakeNet9 wake word, board-matched audio codecs and displays, and WebSocket/MQTT voice streaming. Requires binding the device to a Xiaozhi server account (xiaozhi.me).",
   "boards": [
     "waveshare/esp32-s3-touch-lcd-1-46",
     "waveshare/esp32-s3-touch-lcd-1-54",
@@ -16,8 +16,11 @@
     "waveshare/esp32-s3-touch-lcd-4b",
     "waveshare/esp32-s3-touch-lcd-7c-box"
   ],
-  "upstream": "https://github.com/78/xiaozhi-esp32/tree/9f0dafb2b802bcefcda95ade15c1da41d1f91e27/main/boards/waveshare",
-  "tags": [],
+  "upstream": "https://github.com/78/xiaozhi-esp32/tree/9f0dafb2b802bcefcda95ade15c1da41d1f91e27",
+  "tags": [
+    "ai",
+    "voice"
+  ],
   "author_id": "esphub",
   "images": [
     {

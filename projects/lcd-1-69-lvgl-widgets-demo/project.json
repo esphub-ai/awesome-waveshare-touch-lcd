@@ -1,7 +1,7 @@
 {
   "id": "484489b5-767c-428c-a27b-78a3bb8f8d2c",
-  "name": "ESP32-S3-Touch-LCD-1.69 LVGL Widgets Demo",
-  "description": "EspHub port of waveshareteam/ESP32-S3-Touch-LCD-1.69 (commit f24f10d5) for Waveshare ESP32-S3-Touch-LCD-1.69. Waveshare’s native ESP-IDF LVGL v8 Widgets demo for the 240 × 280 ST7789 display and CST816S touch controller.",
+  "name": "Waveshare 1.69\" LCD LVGL Widgets Demo",
+  "description": "EspHub port of waveshareteam/ESP32-S3-Touch-LCD-1.69 (commit f24f10d5) for Waveshare ESP32-S3-Touch-LCD-1.69 and ESP32-S3-LCD-1.69. Waveshare's native ESP-IDF LVGL v8 Widgets demo for the 240 x 280 ST7789 display (with CST816S touch support on the Touch-LCD variant).",
   "boards": [
     "waveshare/esp32-s3-touch-lcd-1-69"
   ],

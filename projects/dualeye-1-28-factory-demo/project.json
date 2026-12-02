@@ -1,7 +1,7 @@
 {
   "id": "e02068c8-49b3-473c-b787-e020069b76e5",
-  "name": "ESP32-S3-DualEye-Touch-LCD-1.28 Factory Demo",
-  "description": "EspHub port of waveshareteam/ESP32-S3-DualEye-Touch-LCD-1.28 (commit c0eebfcb) for Waveshare ESP32-S3-DualEye-Touch-LCD-1.28. Waveshare’s native dual-screen factory firmware shows the SD-card MP3 player and onboard diagnostics on separate 240 × 240 touch displays. Includes the original voice commands for playback and backlight control.",
+  "name": "ESP32-S3-DualEye-LCD-1.28 Music Player",
+  "description": "EspHub port of waveshareteam/ESP32-S3-DualEye-Touch-LCD-1.28 (commit c0eebfcb) for Waveshare ESP32-S3-DualEye-Touch-LCD-1.28 and ESP32-S3-DualEye-LCD-1.28. Waveshare's native dual-screen factory firmware showing the SD-card MP3 player and onboard diagnostics on dual 240 x 240 displays with voice control.",
   "boards": [
     "waveshare/esp32-s3-dualeye-touch-lcd-1-28"
   ],

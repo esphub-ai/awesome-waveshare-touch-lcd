@@ -1,0 +1,29 @@
+{
+  "id": "3eb43160-64a6-4773-bc76-29b838df60b6",
+  "name": "ESP32-S3-Touch-LCD-3.49 Weather",
+  "description": "Automatic IP-geolocated weather station for Waveshare ESP32-S3-Touch-LCD-3.49 (V2 PCB) with QMI8658 6-axis IMU gravity auto-rotation. Connects over EspHub-managed Wi-Fi, automatically detects the local city, coordinates, and timezone from the public IP (with ip-api.com, ipwho.is, and geojs.io fallbacks), syncs time via SNTP, and fetches live conditions, 3-day outlook, and hourly precipitation forecasts from Open-Meteo with zero API keys required. Automatically flips 180 degrees and switches between panoramic 640x172 landscape and 172x640 portrait layouts based on gravity, with capacitive touch controls to toggle daily/hourly forecast, C/F units, rotation lock, or force refresh, and 3-second BOOT hold to return to the EspHub Bootloader.",
+  "boards": [
+    "waveshare/esp32-s3-touch-lcd-3-49"
+  ],
+  "tags": [
+    "weather",
+    "imu",
+    "clock"
+  ],
+  "author_id": "esphub",
+  "images": [
+    {
+      "file": "images/cover.png",
+      "is_cover": true
+    },
+    {
+      "file": "images/hourly-night.png"
+    },
+    {
+      "file": "images/portrait.png"
+    },
+    {
+      "file": "images/portrait-inverted.png"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+idf_component_register(
+    SRCS
+        "weather_app.c"
+        "weather_hw.c"
+        "weather_net.c"
+        "weather_orientation.c"
+        "weather_parse.c"
+        "weather_ui.c"
+    INCLUDE_DIRS
+        "include"
+        "."
+    REQUIRES
+        eh_agent
+        driver
+        esp_driver_gpio
+        esp_driver_i2c
+        esp_driver_ledc
+        esp_driver_spi
+        esp_lcd
+        esp_http_client
+        esp_wifi
+        esp_netif
+        esp_event
+        esp_timer
+        json
+        mbedtls
+        lwip
+        espressif__esp_lcd_axs15231b
+        espressif__esp_io_expander_tca9554
+)

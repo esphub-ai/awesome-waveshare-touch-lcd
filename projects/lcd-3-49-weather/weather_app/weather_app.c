@@ -80,12 +80,12 @@ void weather_app_start(void)
     memset(&s_state, 0, sizeof(s_state));
     s_state.net_state = WEATHER_NET_WIFI_CONNECTING;
     snprintf(s_state.status_msg, sizeof(s_state.status_msg), "Connecting to Wi-Fi...");
-    s_state.rotation = WEATHER_ROT_90;
+    s_state.rotation = WEATHER_ROT_0;
     s_state.auto_rotate = true;
     s_state.is_day = true;
     s_state.view_mode = WEATHER_VIEW_DAILY;
 
-    weather_orient_init(&s_orient, WEATHER_ROT_90);
+    weather_orient_init(&s_orient, WEATHER_ROT_0);
 
     s_state_mtx = xSemaphoreCreateMutex();
     if (!s_state_mtx) {
@@ -95,6 +95,19 @@ void weather_app_start(void)
 
     ESP_ERROR_CHECK(weather_hw_init());
     s_state.imu_ok = weather_hw_imu_ready();
+
+    /* Sample initial gravity so boot screen already starts in the right orientation */
+    float init_ax = 0.0f, init_ay = 0.0f, init_az = 0.0f;
+    if (weather_hw_read_imu(&init_ax, &init_ay, &init_az)) {
+        weather_orient_update(&s_orient, init_ax, init_ay, init_az, 500);
+        weather_orient_update(&s_orient, init_ax, init_ay, init_az, 500);
+        s_state.rotation = s_orient.current;
+        s_state.imu_ax = init_ax;
+        s_state.imu_ay = init_ay;
+        s_state.imu_az = init_az;
+        ESP_LOGI(TAG, "Initial IMU: ax=%.2f ay=%.2f az=%.2f -> rot=%d",
+                 init_ax, init_ay, init_az, (int)s_state.rotation);
+    }
 
     const size_t fb_bytes = WEATHER_PANEL_W * WEATHER_PANEL_H * sizeof(uint16_t);
     uint16_t *logical_fb = (uint16_t *)heap_caps_malloc(fb_bytes, MALLOC_CAP_SPIRAM);

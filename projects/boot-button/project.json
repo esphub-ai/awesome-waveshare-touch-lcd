@@ -1,7 +1,7 @@
 {
   "id": "52814d35-6019-430b-896d-15ea1c38e4b1",
   "name": "ESP32-S3-Touch-LCD-4 Boot Button",
-  "description": "Log BOOT button press and release events on the ESP32-S3 serial console.",
+  "description": "EspHub adaptation for Waveshare ESP32-S3-Touch-LCD-4 based on Waveshare’s ESP32-S3-Touch-LCD-4 hardware documentation. Log BOOT button press and release events on the ESP32-S3 serial console.",
   "boards": [
     "waveshare/esp32-s3-touch-lcd-4"
   ],

@@ -17,6 +17,95 @@ index e245876..f6655d8 100644
  
      char* wakenet_model_name = nullptr;
      char* multinet_model_name = nullptr;
+diff --git a/main/boards/waveshare/esp32-s3-touch-lcd-4.3c/esp32_s3_touch_lcd_4.3c.cc b/main/boards/waveshare/esp32-s3-touch-lcd-4.3c/esp32_s3_touch_lcd_4.3c.cc
+index 98c1830..99365bd 100755
+--- a/main/boards/waveshare/esp32-s3-touch-lcd-4.3c/esp32_s3_touch_lcd_4.3c.cc
++++ b/main/boards/waveshare/esp32-s3-touch-lcd-4.3c/esp32_s3_touch_lcd_4.3c.cc
+@@ -9,6 +9,7 @@
+ #include "power_save_timer.h"
+ #include "i2c_device.h"
+ 
++#include <esp_idf_version.h>
+ #include <esp_log.h>
+ #include <esp_lcd_panel_vendor.h>
+ #include <driver/i2c_master.h>
+@@ -119,8 +120,12 @@ private:
+                 }
+             },
+             .data_width = 16,
++#if ESP_IDF_VERSION >= ESP_IDF_VERSION_VAL(6, 0, 0)
+             .in_color_format = LCD_COLOR_FMT_RGB565,
+             .out_color_format = LCD_COLOR_FMT_RGB565,
++#else
++            .bits_per_pixel = 16,
++#endif
+             .num_fbs = 2,
+             .bounce_buffer_size_px = BSP_LCD_H_RES * 10,
+             .dma_burst_size = 64,
+diff --git a/main/boards/waveshare/esp32-s3-touch-lcd-4b/esp32-s3-touch-lcd-4b.cc b/main/boards/waveshare/esp32-s3-touch-lcd-4b/esp32-s3-touch-lcd-4b.cc
+index 85a5b4c..c66dc1a 100644
+--- a/main/boards/waveshare/esp32-s3-touch-lcd-4b/esp32-s3-touch-lcd-4b.cc
++++ b/main/boards/waveshare/esp32-s3-touch-lcd-4b/esp32-s3-touch-lcd-4b.cc
+@@ -12,6 +12,7 @@
+ #include "axp2101.h"
+ #include "i2c_device.h"
+ 
++#include <esp_idf_version.h>
+ #include <esp_log.h>
+ #include <esp_lcd_panel_vendor.h>
+ #include <driver/i2c_master.h>
+@@ -193,8 +194,12 @@ private:
+                 }
+             },
+             .data_width = 16,
++#if ESP_IDF_VERSION >= ESP_IDF_VERSION_VAL(6, 0, 0)
+             .in_color_format = LCD_COLOR_FMT_RGB565,
+             .out_color_format = LCD_COLOR_FMT_RGB565,
++#else
++            .bits_per_pixel = 16,
++#endif
+             .num_fbs = 2,
+             .bounce_buffer_size_px = 480 * 20,
+             .dma_burst_size = 64,
+@@ -335,20 +340,7 @@ private:
+                 ESP_LOGI(TAG, "Button released after %ums", (unsigned)press_duration);
+ 
+                 if (press_duration < 1000) {
+-                    ESP_LOGI(TAG, "Short press detected, switching to factory partition");
+-
+-                    const esp_partition_t* factory_partition = esp_partition_find_first(
+-                        ESP_PARTITION_TYPE_APP,
+-                        ESP_PARTITION_SUBTYPE_APP_FACTORY,
+-                        nullptr
+-                    );
+-                    if (factory_partition) {
+-                        ESP_LOGI(TAG, "Found factory partition: %s", factory_partition->label);
+-                        ESP_ERROR_CHECK(esp_ota_set_boot_partition(factory_partition));
+-                        esp_restart();
+-                    } else {
+-                        ESP_LOGE(TAG, "Factory partition not found");
+-                    }
++                    ESP_LOGI(TAG, "Short press ignored; partition switching is managed by EspHub");
+                 } else {
+                     ESP_LOGI(TAG, "Long press detected (>1000ms), no action");
+                 }
+diff --git a/main/boards/waveshare/esp32-s3-touch-lcd-7c/esp32_s3_touch_lcd_7c.cc b/main/boards/waveshare/esp32-s3-touch-lcd-7c/esp32_s3_touch_lcd_7c.cc
+index 0d1452f..cfdc4f1 100644
+--- a/main/boards/waveshare/esp32-s3-touch-lcd-7c/esp32_s3_touch_lcd_7c.cc
++++ b/main/boards/waveshare/esp32-s3-touch-lcd-7c/esp32_s3_touch_lcd_7c.cc
+@@ -184,8 +184,12 @@ private:
+                 }
+             },
+             .data_width = 16,
++#if ESP_IDF_VERSION >= ESP_IDF_VERSION_VAL(6, 0, 0)
+             .in_color_format = LCD_COLOR_FMT_RGB565,
+             .out_color_format = LCD_COLOR_FMT_RGB565,
++#else
++            .bits_per_pixel = 16,
++#endif
+             .num_fbs = 2,
+             .bounce_buffer_size_px = BSP_LCD_H_RES * 10,
+             .dma_burst_size = 64,
 diff --git a/main/main.cc b/main/main.cc
 index f7e8bc3..530f5f5 100755
 --- a/main/main.cc

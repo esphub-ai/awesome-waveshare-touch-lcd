@@ -1,7 +1,7 @@
 {
   "id": "3a59ef21-d6f0-487d-9910-645880ab9055",
-  "name": "Waveshare RGB Touch LCD LVGL Widgets Demo",
-  "description": "EspHub port of waveshareteam/ESP32-S3-Touch-LCD-4.3 (commit a15f116b) for Waveshare ESP32-S3-Touch-LCD-4.3, Waveshare ESP32-S3-Touch-LCD-4.3B, Waveshare ESP32-S3-Touch-LCD-5, Waveshare ESP32-S3-Touch-LCD-5B, and Waveshare ESP32-S3-Touch-LCD-7. Waveshare’s native ESP-IDF demo for the 4.3, 4.3B, 5, 5B and 7 inch touch displays. Explore the stock LVGL v9 Profile, Analytics and Shop screens.",
+  "name": "Waveshare RGB LCD LVGL v9 Widgets Demo",
+  "description": "EspHub port of waveshareteam/ESP32-S3-Touch-LCD-4.3 (commit a15f116b) for Waveshare ESP32-S3 RGB LCD and Touch-LCD panels (Touch-LCD 4.3, 4.3B, 5, 5B, 7 and LCD 5, 5B). Explore the stock LVGL v9 Profile, Analytics, and Shop screens.",
   "boards": [
     "waveshare/esp32-s3-touch-lcd-4-3",
     "waveshare/esp32-s3-touch-lcd-4-3b",

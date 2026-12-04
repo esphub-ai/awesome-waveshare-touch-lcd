@@ -1,0 +1,25 @@
+idf_component_register(
+    SRCS
+        "round_app.c"
+        "round_hw.c"
+        "round_ui.c"
+    INCLUDE_DIRS
+        "include"
+        "."
+    REQUIRES
+        eh_agent
+        driver
+        esp_adc
+        esp_driver_gpio
+        esp_driver_i2c
+        esp_driver_ledc
+        esp_driver_spi
+        esp_http_client
+        esp_lcd
+        esp_netif
+        esp_timer
+        esp_wifi
+        json
+        lwip
+        espressif__esp_lcd_gc9a01
+)

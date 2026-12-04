@@ -35,7 +35,7 @@ EspHub projects and firmware examples for Waveshare ESP32 Touch LCD series.
 - `waveshare/esp32-s3-touch-lcd-7b`
 - `waveshare/esp32-s3-touch-lcd-7c-box`
 
-## Projects (32)
+## Projects (18)
 
 | Slug | Name | Boards |
 | --- | --- | --- |
@@ -52,6 +52,7 @@ EspHub projects and firmware examples for Waveshare ESP32 Touch LCD series.
 | `lcd-1-69-lvgl-widgets-demo` | [ESP32-S3-Touch-LCD-1.69 LVGL Widgets Demo](https://esphub.ai/projects/484489b5-767c-428c-a27b-78a3bb8f8d2c) | `waveshare/esp32-s3-touch-lcd-1-69` |
 | `lcd-rgb-lvgl-widgets-demo` | [Waveshare RGB Touch LCD LVGL Widgets Demo](https://esphub.ai/projects/3a59ef21-d6f0-487d-9910-645880ab9055) | `waveshare/esp32-s3-touch-lcd-4-3`, `waveshare/esp32-s3-touch-lcd-4-3b`, `waveshare/esp32-s3-touch-lcd-5`, `waveshare/esp32-s3-touch-lcd-5b`, `waveshare/esp32-s3-touch-lcd-7` |
 | `dualeye-1-28-factory-demo` | [ESP32-S3-DualEye-Touch-LCD-1.28 Factory Demo](https://esphub.ai/projects/e02068c8-49b3-473c-b787-e020069b76e5) | `waveshare/esp32-s3-dualeye-touch-lcd-1-28` |
+| `lcd-1-28-round-demo` | [ESP32-S3-Touch-LCD-1.28 Round Demo](https://esphub.ai/projects/c1e9d733-3ba3-4006-bf6b-e7a70815615d) | `waveshare/esp32-s3-touch-lcd-1-28` |
 | `lcd-2-camera-preview` | [ESP32-S3-Touch-LCD-2 Camera Preview](https://esphub.ai/projects/6614d69e-a8f1-46ad-a59a-aa5ebc9d6b98) | `waveshare/esp32-s3-touch-lcd-2` |
 | `lcd-3-49-v2-factory-demo` | [ESP32-S3-Touch-LCD-3.49 Factory Demo (v2)](https://esphub.ai/projects/d7a5171b-a1e2-4083-b451-aac9f46ac8c1) | `waveshare/esp32-s3-touch-lcd-3-49` |
 | `lcd-3-49-weather` | [ESP32-S3-Touch-LCD-3.49 Weather](https://esphub.ai/projects/3eb43160-64a6-4773-bc76-29b838df60b6) | `waveshare/esp32-s3-touch-lcd-3-49` |

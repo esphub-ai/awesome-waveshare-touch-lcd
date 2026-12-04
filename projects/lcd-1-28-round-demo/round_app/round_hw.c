@@ -317,7 +317,7 @@ esp_err_t round_hw_init(void)
         .glitch_ignore_cnt = 7,
         .flags.enable_internal_pullup = true,
     };
-    ESP_ERROR_CHECK(i2c_master_new_bus(&i2c_cfg, &s_i2c_bus));
+    ESP_ERROR_CHECK(i2c_new_master_bus(&i2c_cfg, &s_i2c_bus));
 
     init_qmi8658();
     init_cst816s();

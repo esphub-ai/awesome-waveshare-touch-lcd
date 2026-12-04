@@ -1,0 +1,31 @@
+{
+  "id": "c1e9d733-3ba3-4006-bf6b-e7a70815615d",
+  "name": "ESP32-S3-Touch-LCD-1.28 Round Demo",
+  "description": "Native ESP-IDF round-display watchface and hardware diagnostics suite for Waveshare ESP32-S3-Touch-LCD-1.28 (GC9A01 240x240 IPS LCD, CST816S capacitive touch, QMI8658 6-axis IMU, GPIO1 battery ADC, and GPIO2 PWM backlight). Connects over EspHub-managed Wi-Fi with SNTP clock sync and automatic IP timezone detection, and provides four swipeable screens: analog/digital watchface, live 6-axis IMU spirit bubble level, multi-color capacitive touch paint pad, and system/battery/RGB color bar diagnostics with in-app or 3-second BOOT hold return to the EspHub Bootloader.",
+  "boards": [
+    "waveshare/esp32-s3-touch-lcd-1-28"
+  ],
+  "tags": [
+    "demo",
+    "diagnostics",
+    "imu",
+    "touch",
+    "clock"
+  ],
+  "author_id": "esphub",
+  "images": [
+    {
+      "file": "images/cover.png",
+      "is_cover": true
+    },
+    {
+      "file": "images/imu.png"
+    },
+    {
+      "file": "images/touch.png"
+    },
+    {
+      "file": "images/diagnostics.png"
+    }
+  ]
+}
